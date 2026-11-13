@@ -1,0 +1,33 @@
+import {
+  Entity,
+  Column,
+  PrimaryGeneratedColumn,
+  ManyToOne,
+  JoinColumn,
+  type Relation,
+  OneToMany,
+} from "typeorm";
+import { Community } from "./Community";
+import { Job } from "./Job";
+
+@Entity({ name: "locations" })
+export class Location {
+  @PrimaryGeneratedColumn("uuid")
+  id: string;
+
+  @Column({ type: "varchar", length: 130 })
+  name: string;
+
+  @Column({ type: "varchar" })
+  province: string;
+
+  @Column({ type: "uuid" })
+  community_id: string;
+
+  @ManyToOne(() => Community, (community) => community.locations)
+  @JoinColumn({ name: "community_id" })
+  community: Relation<Community>;
+
+  @OneToMany(() => Job, (job) => job.location)
+  jobs: Relation<Job[]>;
+}

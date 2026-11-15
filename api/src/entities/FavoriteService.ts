@@ -1,8 +1,19 @@
-import { Entity, Column, CreateDateColumn, UpdateDateColumn } from "typeorm";
+import {
+  Entity,
+  Column,
+  CreateDateColumn,
+  UpdateDateColumn,
+  ManyToOne,
+  JoinColumn,
+  Relation,
+  PrimaryGeneratedColumn,
+} from "typeorm";
+import { User } from "./User";
+import { Service } from "./Service";
 
 @Entity({ name: "favorite_services" })
 export class FavoriteService {
-  @Column({ type: "uuid" })
+  @PrimaryGeneratedColumn("uuid")
   user_id: string;
 
   @Column({ type: "uuid" })
@@ -13,4 +24,12 @@ export class FavoriteService {
 
   @UpdateDateColumn({ type: "timestamptz" })
   updatedAt!: Date;
+
+  @ManyToOne(() => User, (user) => user.favorite_services)
+  @JoinColumn({ name: "user_id" })
+  user: Relation<User>;
+
+  @ManyToOne(() => Service, (service) => service.favorite_service)
+  @JoinColumn({ name: "service_id" })
+  service: Relation<Service>;
 }

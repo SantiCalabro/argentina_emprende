@@ -4,8 +4,21 @@ import {
   PrimaryGeneratedColumn,
   CreateDateColumn,
   UpdateDateColumn,
+  ManyToOne,
+  JoinColumn,
+  Relation,
+  OneToOne,
+  OneToMany,
 } from "typeorm";
-
+import { Location } from "./Location";
+import { ProviderProfile } from "./ProviderProfile";
+import { Service } from "./Service";
+import { Portfolio } from "./Portfolio";
+import { FavoriteService } from "./FavoriteService";
+import { Review } from "./Review";
+import { Job } from "./Job";
+import { Application } from "./Application";
+import { FavoriteJob } from "./FavoriteJob";
 export enum UserRole {
   SUPERADMIN = "superadmin",
   COMMUNITY_ADMIN = "community_admin",
@@ -58,4 +71,35 @@ export class User {
 
   @UpdateDateColumn({ type: "timestamptz" })
   updatedAt!: Date;
+
+  @ManyToOne(() => Location, (location) => location.users)
+  @JoinColumn({ name: "location_id" })
+  location: Relation<Location>;
+
+  @OneToOne(() => ProviderProfile, (profile) => profile.user)
+  provider_profile: Relation<ProviderProfile> | null;
+
+  @OneToMany(() => Service, (service) => service.user)
+  services: Relation<Service[]> | null;
+
+  @OneToMany(() => Portfolio, (portfolio_item) => portfolio_item.user)
+  portfolio_items: Relation<Portfolio[]> | null;
+
+  @OneToMany(() => FavoriteService, (favorite_service) => favorite_service.user)
+  favorite_services: Relation<FavoriteService[]> | null;
+
+  @OneToMany(() => Review, (review) => review.author)
+  reviews_written: Relation<Review[]> | null;
+
+  @OneToMany(() => Review, (review) => review.reviewed_user)
+  reviews_received: Relation<Review[]> | null;
+
+  @OneToMany(() => Job, (job) => job.user)
+  jobs: Relation<Job[]>;
+
+  @OneToMany(() => Application, (application) => application.user)
+  applications: Relation<Application[]>;
+
+  @OneToMany(() => FavoriteJob, (favorite_jobs) => favorite_jobs.user)
+  favorite_jobs: Relation<FavoriteJob[]>;
 }

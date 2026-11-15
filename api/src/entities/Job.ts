@@ -7,8 +7,15 @@ import {
   Relation,
   CreateDateColumn,
   UpdateDateColumn,
+  OneToOne,
+  OneToMany,
 } from "typeorm";
 import { Location } from "./Location";
+import { Review } from "./Review";
+import { User } from "./User";
+import { JobImage } from "./JobImage";
+import { Application } from "./Application";
+import { FavoriteJob } from "./FavoriteJob";
 
 export enum JobStatus {
   OPEN = "open",
@@ -24,7 +31,7 @@ export class Job {
   id: string;
 
   @Column({ type: "uuid" })
-  author_id: string;
+  user_id: string;
 
   @Column({ type: "uuid" })
   community_id: string;
@@ -59,4 +66,19 @@ export class Job {
 
   @UpdateDateColumn({ type: "timestamptz" })
   updatedAt!: Date;
+
+  @OneToOne(() => Review, (review) => review.job)
+  review: Relation<Review>;
+  @ManyToOne(() => User, (user) => user.jobs)
+  @JoinColumn({ name: "user_id" })
+  user: Relation<User>;
+
+  @OneToMany(() => JobImage, (job_image) => job_image.job)
+  job_image: Relation<JobImage[]>;
+
+  @OneToMany(() => Application, (application) => application.job)
+  application: Relation<Application[]>;
+
+  @OneToMany(() => FavoriteJob, (favorite_job) => favorite_job.job)
+  favorite_jobs: Relation<FavoriteJob[]>;
 }

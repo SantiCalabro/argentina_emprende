@@ -4,14 +4,21 @@ import {
   PrimaryGeneratedColumn,
   CreateDateColumn,
   UpdateDateColumn,
+  ManyToOne,
+  JoinColumn,
+  Relation,
+  OneToMany,
 } from "typeorm";
+import { User } from "./User";
+import { ServicePortfolio } from "./ServicePortfolio";
+import { FavoriteService } from "./FavoriteService";
 
 @Entity({ name: "services" })
 export class Service {
   @PrimaryGeneratedColumn("uuid")
   id: string;
 
-  @Column({ type: "varchar" })
+  @Column({ type: "uuid" })
   user_id: string;
 
   @Column({ type: "varchar" })
@@ -40,4 +47,22 @@ export class Service {
 
   @UpdateDateColumn({ type: "timestamptz" })
   updatedAt!: Date;
+
+  @ManyToOne(() => User, (user) => user.services, {
+    onDelete: "CASCADE",
+  })
+  @JoinColumn({ name: "user_id" })
+  user: Relation<User>;
+
+  @OneToMany(
+    () => ServicePortfolio,
+    (service_portfolio) => service_portfolio.service,
+  )
+  service_portfolio: Relation<ServicePortfolio[]>;
+
+  @OneToMany(
+    () => FavoriteService,
+    (favorite_service) => favorite_service.service,
+  )
+  favorite_service: Relation<FavoriteService[]>;
 }

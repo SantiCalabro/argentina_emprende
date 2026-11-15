@@ -1,4 +1,12 @@
-import { Entity, Column, PrimaryGeneratedColumn } from "typeorm";
+import {
+  Entity,
+  Column,
+  PrimaryGeneratedColumn,
+  ManyToOne,
+  JoinColumn,
+  Relation,
+} from "typeorm";
+import { Job } from "./Job";
 
 @Entity({ name: "job_images" })
 export class JobImage {
@@ -11,4 +19,7 @@ export class JobImage {
   url: string;
   @Column({ type: "integer" })
   position: number;
+  @ManyToOne(() => Job, (job) => job.job_image)
+  @JoinColumn({ name: "job_id" })
+  job: Relation<Job>;
 }

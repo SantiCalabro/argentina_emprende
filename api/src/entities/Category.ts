@@ -1,4 +1,11 @@
-import { Entity, Column, PrimaryGeneratedColumn } from "typeorm";
+import {
+  Entity,
+  Column,
+  PrimaryGeneratedColumn,
+  ManyToMany,
+  Relation,
+} from "typeorm";
+import { ProviderProfile } from "./ProviderProfile";
 
 @Entity({ name: "categories" })
 export class Category {
@@ -9,4 +16,10 @@ export class Category {
   name: string;
   @Column({ type: "varchar" })
   slug: string;
+
+  @ManyToMany(
+    () => ProviderProfile,
+    (provider_profile) => provider_profile.categories,
+  )
+  provider_profiles: Relation<Category[]>;
 }

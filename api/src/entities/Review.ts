@@ -5,7 +5,13 @@ import {
   UpdateDateColumn,
   PrimaryGeneratedColumn,
   Check,
+  ManyToOne,
+  JoinColumn,
+  Relation,
+  OneToOne,
 } from "typeorm";
+import { User } from "./User";
+import { Job } from "./Job";
 
 @Entity({ name: "reviews" })
 export class Review {
@@ -34,4 +40,20 @@ export class Review {
 
   @UpdateDateColumn({ type: "timestamptz" })
   updatedAt!: Date;
+
+  @ManyToOne(() => User, (user) => user.reviews_written, {
+    onDelete: "CASCADE",
+  })
+  @JoinColumn({ name: "author_id" })
+  author: Relation<User>;
+
+  @ManyToOne(() => User, (user) => user.reviews_received, {
+    onDelete: "CASCADE",
+  })
+  @JoinColumn({ name: "reviewed_user_id" })
+  reviewed_user: Relation<User>;
+
+  @OneToOne(() => Job, (job) => job.review)
+  @JoinColumn({ name: "job_id" })
+  job: Relation<Job>;
 }

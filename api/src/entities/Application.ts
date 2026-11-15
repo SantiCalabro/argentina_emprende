@@ -4,7 +4,12 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   PrimaryGeneratedColumn,
+  ManyToOne,
+  JoinColumn,
+  Relation,
 } from "typeorm";
+import { User } from "./User";
+import { Job } from "./Job";
 
 export enum ApplicationStatus {
   PENDING = "pending",
@@ -38,4 +43,11 @@ export class Application {
 
   @UpdateDateColumn({ type: "timestamptz" })
   updatedAt!: Date;
+
+  @ManyToOne(() => User, (user) => user.applications)
+  @JoinColumn({ name: "applicant_id" })
+  user: Relation<User>;
+  @ManyToOne(() => Job, (job) => job.application)
+  @JoinColumn({ name: "job_id" })
+  job: Relation<Job>;
 }

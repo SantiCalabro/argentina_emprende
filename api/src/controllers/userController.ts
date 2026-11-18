@@ -8,10 +8,7 @@ import {
 import { Request, Response } from "express";
 
 export const createUser = async (req: Request, res: Response) => {
-  console.log("req.body");
-  const { name, age, email, active } = req.body;
-
-  const newUser: IUser = await createUserService({ name, age, email, active });
+  const newUser: IUser = await createUserService(req.body);
   res.status(201).json(newUser);
 };
 export const postUser = async () => {};

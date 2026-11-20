@@ -16,6 +16,27 @@ export const createCommunityService = async (
   return results;
 };
 
-// export const getCommunitiesService = async ():Promise<ICommunity[]> => {
+export const deleteCommunityService = async (id: string) => {
+  const community = await AppDataSource.getRepository(Community).delete(id);
+  return community;
+};
+export const getCommunitiesService = async () => {
+  const communities = await AppDataSource.getRepository(Community).find();
+  return communities;
+};
 
-// };
+export const updateCommunityService = async (
+  communityData: ICommunity,
+  id: string,
+) => {
+  const community = await AppDataSource.getRepository(Community).findOneBy({
+    id,
+  });
+  if (community) {
+    AppDataSource.getRepository(Community).merge(community, communityData);
+    const results = AppDataSource.getRepository(Community).save(community);
+    return results;
+  } else {
+    return;
+  }
+};

@@ -1,15 +1,14 @@
 interface IUser {
-  community_id: string;
-  location_id: string;
+  community_id: string | null;
+  location_id: string | null;
   first_name: string;
   last_name: string;
   whatsapp: string;
-  birth_date: string;
-  avatar_url: string;
-  cv_url: string;
+  birth_date: string | null;
+  avatar_url: string | null;
+  cv_url: string | null;
   role: string;
   is_suspended: boolean;
-  active: boolean;
   email: string;
 }
 

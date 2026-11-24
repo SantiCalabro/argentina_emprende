@@ -1,7 +1,8 @@
 import IUser from "../interfaces/IUser";
+import { userModule } from "../helpers/modules";
 
 export const createUserService = async (userData: IUser): Promise<IUser> => {
-  const newUser: IUser = {
+  const user: IUser = {
     community_id: userData.community_id,
     location_id: userData.location_id,
     first_name: userData.first_name,
@@ -12,12 +13,31 @@ export const createUserService = async (userData: IUser): Promise<IUser> => {
     cv_url: userData.cv_url,
     role: userData.role,
     is_suspended: userData.is_suspended,
-    active: userData.active,
     email: userData.email,
   };
 
-  return newUser;
+  const newUser = userModule.create(user);
+  const results = await userModule.save(newUser);
+  return results;
 };
-export const postUserService = async () => {};
-export const updateUserService = async () => {};
-export const deleteUserService = async () => {};
+export const gettUserService = async () => {
+  const users = await userModule.find();
+  return users;
+};
+
+export const getUserByIdService = async (id: string) => {
+  const user = await userModule.findOneBy({ id });
+  return user;
+};
+export const updateUserService = async (userData: IUser, id: string) => {
+  const user = await userModule.findOneBy({ id });
+  if (user) {
+    const updateUser = await userModule.merge(user, userData);
+    const results = await userModule.save(updateUser);
+    return results;
+  } else return;
+};
+export const deleteUserService = async (id: string) => {
+  const deleteUser = userModule.delete(id);
+  return deleteUser;
+};

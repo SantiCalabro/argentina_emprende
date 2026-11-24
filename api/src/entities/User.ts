@@ -30,6 +30,7 @@ export enum UserRole {
 export class User {
   @PrimaryGeneratedColumn("uuid")
   id: string;
+
   @Column({ type: "uuid", nullable: true })
   community_id: string | null;
 
@@ -44,9 +45,6 @@ export class User {
 
   @Column({ type: "varchar", unique: true })
   email: string;
-
-  @Column({ type: "varchar", nullable: true })
-  password_hash: string;
 
   @Column({ type: "varchar" })
   whatsapp: string;

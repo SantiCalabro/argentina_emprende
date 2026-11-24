@@ -1,6 +1,7 @@
 import {
   createCommunityService,
   deleteCommunityService,
+  getCommunityByIdService,
   updateCommunityService,
 } from "../services/communityService";
 import { Request, Response } from "express";
@@ -31,6 +32,18 @@ export const deleteCommunity = async (req: Request, res: Response) => {
 export const getCommunities = async (req: Request, res: Response) => {
   const communities: ICommunity[] = await getCommunitiesService();
   res.status(200).json(communities);
+};
+
+export const getCommunityById = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  try {
+    if (typeof id === "string") {
+      const foundCommunity = await getCommunityByIdService(id);
+      res.status(200).json(foundCommunity);
+    }
+  } catch (error) {
+    res.status(400).json(error);
+  }
 };
 
 export const updateCommunities = async (req: Request, res: Response) => {

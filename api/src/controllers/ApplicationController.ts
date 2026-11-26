@@ -5,7 +5,7 @@ import {
   getAllApplicationsByApplicantService,
   getAllApplicationsService,
   updateApplicationsService,
-} from "../services/ApplicationService";
+} from "../services/applicationService";
 export const createApplication = async (req: Request, res: Response) => {
   try {
     const newApplication = await createApplicationService(req.body);

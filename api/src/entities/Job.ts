@@ -11,7 +11,6 @@ import {
   OneToMany,
 } from "typeorm";
 import { Location } from "./Location";
-import { Review } from "./Review";
 import { User } from "./User";
 import { JobImage } from "./JobImage";
 import { Application } from "./Application";
@@ -67,8 +66,6 @@ export class Job {
   @UpdateDateColumn({ type: "timestamptz" })
   updatedAt!: Date;
 
-  @OneToOne(() => Review, (review) => review.job)
-  review: Relation<Review>;
   @ManyToOne(() => User, (user) => user.jobs)
   @JoinColumn({ name: "user_id" })
   user: Relation<User>;

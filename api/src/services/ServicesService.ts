@@ -1,0 +1,68 @@
+import IService from "../interfaces/IService";
+import { serviceModule, providerModule } from "../helpers/modules";
+
+export const createServiceService = async (serviceData: IService) => {
+  const service = {
+    user_id: serviceData.user_id,
+    community_id: serviceData.community_id,
+    category_id: serviceData.category_id,
+    title: serviceData.title,
+    description: serviceData.description,
+    price_from: serviceData.price_from,
+    is_active: serviceData.is_active,
+    is_hidden: serviceData.is_hidden,
+  };
+  const isProvider = await providerModule.exists({
+    where: {
+      user_id: serviceData.user_id,
+      is_available: true,
+    },
+  });
+  if (isProvider) {
+    const newService = await serviceModule.create(service);
+    const results = await serviceModule.save(newService);
+    return results;
+  } else {
+    throw new Error("This user is not a service provider.");
+  }
+};
+
+export const getAllServiceService = async () => {
+  const allServices = await serviceModule.find();
+  return allServices;
+};
+
+export const getServicesByUserService = async (user_id: string) => {
+  const services = await serviceModule.find({
+    where: {
+      user_id: user_id,
+    },
+  });
+  return services;
+};
+
+export const getServiceByCommunityService = async (community_id: string) => {
+  const services = await serviceModule.find({
+    where: {
+      community_id: community_id,
+    },
+  });
+  return services;
+};
+
+export const updateServiceService = async (
+  id: string,
+  serviceData: IService,
+) => {
+  const service = await serviceModule.findOneBy({ id });
+  if (service) {
+    const update = await serviceModule.merge(service, serviceData);
+    const results = await serviceModule.save(update);
+    return results;
+  }
+};
+
+export const deleteServiceService = async (id: string) => {
+  const service = await serviceModule.delete(id);
+  return service;
+};

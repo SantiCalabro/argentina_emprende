@@ -6,13 +6,17 @@ import {
   JoinColumn,
   Relation,
   PrimaryGeneratedColumn,
+  Index,
 } from "typeorm";
 import { User } from "./User";
 import { Job } from "./Job";
 
 @Entity({ name: "favorite_jobs" })
+@Index(["user_id", "job_id"], { unique: true })
 export class FavoriteJob {
   @PrimaryGeneratedColumn("uuid")
+  id: string;
+  @Column({ type: "uuid" })
   user_id: string;
 
   @Column({ type: "uuid" })

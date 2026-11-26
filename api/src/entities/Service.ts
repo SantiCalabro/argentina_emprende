@@ -8,10 +8,12 @@ import {
   JoinColumn,
   Relation,
   OneToMany,
+  OneToOne,
 } from "typeorm";
 import { User } from "./User";
 import { ServicePortfolio } from "./ServicePortfolio";
 import { FavoriteService } from "./FavoriteService";
+import { Review } from "./Review";
 
 @Entity({ name: "services" })
 export class Service {
@@ -21,10 +23,10 @@ export class Service {
   @Column({ type: "uuid" })
   user_id: string;
 
-  @Column({ type: "varchar" })
+  @Column({ type: "uuid" })
   community_id: string;
 
-  @Column({ type: "varchar" })
+  @Column({ type: "uuid" })
   category_id: string;
 
   @Column({ type: "varchar" })
@@ -65,4 +67,7 @@ export class Service {
     (favorite_service) => favorite_service.service,
   )
   favorite_service: Relation<FavoriteService[]>;
+
+  @OneToOne(() => Review, (review) => review.service)
+  review: Relation<Review>;
 }

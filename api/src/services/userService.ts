@@ -1,7 +1,8 @@
 import IUser from "../interfaces/IUser";
 import { userModule } from "../helpers/modules";
+import { User } from "../entities/User";
 
-export const createUserService = async (userData: IUser): Promise<IUser> => {
+export const createUserService = async (userData: IUser): Promise<User> => {
   const user: IUser = {
     community_id: userData.community_id,
     location_id: userData.location_id,

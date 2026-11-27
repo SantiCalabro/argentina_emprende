@@ -1,8 +1,9 @@
 import ICommunity from "../interfaces/ICommunity";
 import { communityModule } from "../helpers/modules";
+import { Community } from "../entities/Community";
 export const createCommunityService = async (
   communityData: ICommunity,
-): Promise<ICommunity> => {
+): Promise<Community> => {
   const community = {
     name: communityData.name,
     slug: communityData.slug,

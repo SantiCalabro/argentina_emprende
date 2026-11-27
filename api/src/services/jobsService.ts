@@ -1,7 +1,8 @@
+import { Job } from "../entities/Job";
 import { jobModule } from "../helpers/modules";
 import IJob from "../interfaces/IJob";
 
-export const createJobService = async (jobData: IJob): Promise<IJob> => {
+export const createJobService = async (jobData: IJob): Promise<Job> => {
   const job: IJob = {
     user_id: jobData.user_id,
     community_id: jobData.community_id,

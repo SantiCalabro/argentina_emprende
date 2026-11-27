@@ -97,7 +97,7 @@ const router: Router = Router();
 router.post("/community", createCommunity);
 router.get("/communities", getCommunities);
 router.get("/community/:id", getCommunityById);
-router.delete("/community", deleteCommunity);
+router.delete("/community/:id", deleteCommunity);
 router.put("/community/:id", updateCommunities);
 
 router.get("/locations", getLocations);

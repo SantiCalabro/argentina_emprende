@@ -1,9 +1,10 @@
 import Ilocation from "../interfaces/ILocation";
 import { locationModule } from "../helpers/modules";
+import { Location } from "../entities/Location";
 
 export const createLocationService = async (
   locationData: Ilocation,
-): Promise<Ilocation> => {
+): Promise<Location> => {
   const location = {
     name: locationData.name,
     province: locationData.province,

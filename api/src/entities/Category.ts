@@ -21,5 +21,5 @@ export class Category {
     () => ProviderProfile,
     (provider_profile) => provider_profile.categories,
   )
-  provider_profiles: Relation<Category[]>;
+  provider_profiles: Relation<ProviderProfile[]>;
 }

@@ -71,6 +71,26 @@ import {
   deleteFavoriteService,
   getAllFavoriteServicesByUser,
 } from "../controllers/favoriteService";
+import {
+  createCategory,
+  deleteCategory,
+  getAllCategories,
+  updateCategory,
+} from "../controllers/categoryController";
+import {
+  createJobImage,
+  deleteJobImage,
+  getAllJobImages,
+} from "../controllers/jobImageController";
+import {
+  createPortfolioImage,
+  deletePortfolioImage,
+  getAllPortfolioImages,
+} from "../controllers/portfolioImageController";
+import {
+  createServicePortfolio,
+  deleteServicePortfolio,
+} from "../controllers/servicePortfolioController";
 
 const router: Router = Router();
 
@@ -138,4 +158,19 @@ router.get("/favorite-service/:user_id", getAllFavoriteServicesByUser);
 router.post("/favorite-service", createFavoriteService);
 router.delete("/favorite-service/:id", deleteFavoriteService);
 
+router.get("/categories", getAllCategories);
+router.post("/category", createCategory);
+router.delete("/category/:id", deleteCategory);
+router.put("/category/:id", updateCategory);
+
+router.get("/job-images/:job_id", getAllJobImages);
+router.post("/job-image", createJobImage);
+router.delete("/job-image/:id", deleteJobImage);
+
+router.get("/portfolio-images/:portfolio_item_id", getAllPortfolioImages);
+router.post("/portfolio-image", createPortfolioImage);
+router.delete("/portfolio-image/:id", deletePortfolioImage);
+
+router.post("/service-portfolio", createServicePortfolio);
+router.delete("/service-portfolio/:id", deleteServicePortfolio);
 export default router;

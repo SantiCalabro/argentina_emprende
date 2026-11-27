@@ -4,6 +4,7 @@ import {
   PrimaryGeneratedColumn,
   ManyToOne,
   Relation,
+  JoinColumn,
 } from "typeorm";
 import { Portfolio } from "./Portfolio";
 
@@ -21,5 +22,6 @@ export class PortfolioImage {
   @Column({ type: "integer" })
   position: number;
   @ManyToOne(() => Portfolio, (portfolio) => portfolio.portfolio_images)
+  @JoinColumn({ name: "portfolio_item_id" })
   portfolio: Relation<Portfolio>;
 }

@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --font-size-display: 30px;
+  --font-lh-display: 36px;
+  --font-size-h1: 24px;
+  --font-lh-h1: 30px;
+  --font-size-h2: 20px;
+  --font-lh-h2: 26px;
+  --font-size-h3: 17px;
+  --font-lh-h3: 24px;
+  --font-size-title: 16px;
+  --font-lh-title: 22px;
+  --font-size-body-bg: 16px;
+  --font-lh-body-bg: 24px;
+  --font-size-body: 15px;
+  --font-lh-body: 22px;
+  --font-size-body-sm: 13px;
+  --font-lh-body-sm: 18px;
+  --font-size-tag: 13px;
+  --font-lh-tag: 18px;
+  --font-size-caption: 12px;
+  --font-lh-caption: 16px;
+  --font-size-overline: 11px;
+  --font-lh-overline: 14px;
+  --page-padding: 16px;
+  --section-gap: 28px;
+  --card-gap: 12px;
+  --background: #ffffff;
+  --foreground: #171717;
+  --primary: #83388a;
+  --primary-hover: #4f1967;
+  --violet: #3d0057;
+  --highlight: #e20e65;
+  --success-light: #e2f4ea;
+  --success: #14724a;
+  --error-light: #fbe3e5;
+  --error: #b42330;
+  --gray-1: #f8f5f9;
+  --gray-2: #766e7c;
+  --gray-3: #4b4450;
+  --dark: #1c1b1c;
+  --disabled: #b8b0bd;
+  --text: #4b4450;
+
+  --page-padding: 16px;
+  --section-gap: 28px;
+  --card-gap: 12px;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --font-size-display: 44px;
+    --font-lh-display: 52px;
+    --font-size-h1: 32px;
+    --font-lh-h1: 40px;
+    --font-size-h2: 24px;
+    --font-lh-h2: 32px;
+    --font-size-h3: 19px;
+    --font-lh-h3: 26px;
+    --font-size-title: 16px;
+    --font-lh-title: 22px;
+    --font-size-body-bg: 17px;
+    --font-lh-body-bg: 28px;
+    --font-size-body: 15px;
+    --font-lh-body: 24px;
+    --font-size-body-sm: 14px;
+    --font-lh-body-sm: 20px;
+    --font-size-tag: 14px;
+    --font-lh-tag: 20px;
+    --font-size-caption: 12px;
+    --font-lh-caption: 16px;
+    --font-size-overline: 11px;
+    --font-lh-overline: 14px;
+
+    --page-padding: 40px;
+    --section-gap: 40px;
+    --card-gap: 20px;
+  }
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-violet: var(--violet);
+  --color-highlight: var(--highlight);
+  --color-success-light: var(--success-light);
+  --color-success: var(--success);
+  --color-error-light: var(--error-light);
+  --color-error: var(--error);
+  --color-gray-1: var(--gray-1);
+  --color-gray-2: var(--gray-2);
+  --color-gray-3: var(--gray-3);
+  --color-dark: var(--dark);
+  --color-disabled: var(--disabled);
+  --color-text: var(--text);
+  --color-foreground: var(--foreground);
+
+  --text-display: var(--font-size-display);
+  --text-display--line-height: var(--font-lh-display);
+  --text-h1: var(--font-size-h1);
+  --text-h1--line-height: var(--font-lh-h1);
+  --text-h2: var(--font-size-h2);
+  --text-h2--line-height: var(--font-lh-h2);
+  --text-h3: var(--font-size-h3);
+  --text-h3--line-height: var(--font-lh-h3);
+  --text-title: var(--font-size-title);
+  --text-title--line-height: var(--font-lh-title);
+  --text-body-bg: var(--font-size-body-bg);
+  --text-body-bg--line-height: var(--font-lh-body-bg);
+  --text-body: var(--font-size-body);
+  --text-body--line-height: var(--font-lh-body);
+  --text-body-sm: var(--font-size-body-sm);
+  --text-body-sm--line-height: var(--font-lh-body-sm);
+  --text-tag: var(--font-size-tag);
+  --text-tag--line-height: var(--font-lh-tag);
+  --text-caption: var(--font-size-caption);
+  --text-caption--line-height: var(--font-lh-caption);
+  --text-overline: var(--font-size-overline);
+  --text-overline--line-height: var(--font-lh-overline);
+
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+
+  --spacing-page: var(--page-padding);
+  --spacing-section: var(--section-gap);
+  --spacing-card: var(--card-gap);
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 36px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+@utility bg-gradient-brand {
+  background-image: linear-gradient(135deg, #4f1967, #803577);
+}
+
+@utility bg-gradient-nav {
+  background-image: linear-gradient(180deg, #3d0057, #4f1967);
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}

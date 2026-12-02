@@ -26,8 +26,10 @@
   --page-padding: 16px;
   --section-gap: 28px;
   --card-gap: 12px;
+
   --background: #ffffff;
   --foreground: #171717;
+  --soft-pink: #e6cfe8;
   --primary: #83388a;
   --primary-hover: #4f1967;
   --violet: #3d0057;
@@ -36,6 +38,7 @@
   --success: #14724a;
   --error-light: #fbe3e5;
   --error: #b42330;
+  --gray: #eee9f0;
   --gray-1: #f8f5f9;
   --gray-2: #766e7c;
   --gray-3: #4b4450;
@@ -82,6 +85,7 @@
   --color-background: var(--background);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
+  --color-soft-pink: var(--soft-pink);
   --color-violet: var(--violet);
   --color-highlight: var(--highlight);
   --color-success-light: var(--success-light);
@@ -95,7 +99,7 @@
   --color-disabled: var(--disabled);
   --color-text: var(--text);
   --color-foreground: var(--foreground);
-
+  --color-gray: var(--gray);
   --text-display: var(--font-size-display);
   --text-display--line-height: var(--font-lh-display);
   --text-h1: var(--font-size-h1);

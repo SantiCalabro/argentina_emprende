@@ -28,6 +28,7 @@
   --card-gap: 12px;
 
   --background: #ffffff;
+  --white: #ffffff;
   --foreground: #171717;
   --soft-pink: #e6cfe8;
   --primary: #83388a;
@@ -38,6 +39,7 @@
   --success: #14724a;
   --error-light: #fbe3e5;
   --error: #b42330;
+  --soft-bg: #f8f5f9;
   --gray: #eee9f0;
   --gray-1: #f8f5f9;
   --gray-2: #766e7c;
@@ -92,6 +94,8 @@
   --color-success: var(--success);
   --color-error-light: var(--error-light);
   --color-error: var(--error);
+  --color-white: var(--white);
+  --color-soft-bg: var(--soft-bg);
   --color-gray-1: var(--gray-1);
   --color-gray-2: var(--gray-2);
   --color-gray-3: var(--gray-3);

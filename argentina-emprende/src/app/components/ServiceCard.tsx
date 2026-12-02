@@ -4,6 +4,7 @@ import StarIcon from "./icons/StarIcon";
 import LikeIcon from "./icons/LikeIcon";
 import IService from "../interfaces/IService";
 import { useState } from "react";
+import UserAvatar from "./Base Components/UserAvatar";
 
 export default function ServiceCard({ service }: { service: IService }) {
   const [active, setActive] = useState<boolean>(false);
@@ -30,9 +31,7 @@ export default function ServiceCard({ service }: { service: IService }) {
         </p>
         <h3 className="text-title font-bold">{service.title}</h3>
         <div className="flex items-center  gap-2">
-          <div className=" w-8 h-8 rounded-full flex justify-center items-center bg-gray-1">
-            JP
-          </div>
+          <UserAvatar initials="JP" />
           <span className="text-body-sm">{service.username}</span>
         </div>
         <div className="flex gap-2 items-center">

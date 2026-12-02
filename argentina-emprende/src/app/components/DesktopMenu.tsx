@@ -66,7 +66,7 @@ export default function DesktopMenu() {
     },
   ];
   return (
-    <div className="justify-between h-[100vh] sticky top-0 w-[265px] bg-gradient-brand flex flex-col py-6 gap-6">
+    <div className="justify-between h-[100vh] sticky top-0 w-[265px] flex flex-col py-6 gap-6">
       <div className="header flex items-center gap-4 px-6">
         <div className="bg-highlight text-background w-[40px] h-[40px] flex items-center justify-center rounded-sm">
           EV

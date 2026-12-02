@@ -21,10 +21,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${lato.variable} ${lato.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <div className="flex">
+      <body className="min-h-full flex flex-col ">
+        <div className="flex bg-gradient-brand ">
           <DesktopMenu />
-          {children}
+          <div className="p-4 w-full">
+            <div className="bg-background w-full h-full rounded-lg">
+              {children}
+            </div>
+          </div>
         </div>
       </body>
     </html>

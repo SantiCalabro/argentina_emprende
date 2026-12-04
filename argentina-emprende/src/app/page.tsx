@@ -36,6 +36,10 @@ export default function Home() {
   return (
     <div className="flex flex-col p-4 md:p-10 gap-10 ">
       <TopBar />
+      <div>
+        <h2 className="text-display text-dark font-bold">Hola, María</h2>
+        <p className="text-gray-2 text-body">Esto pasa hoy en La Costa</p>
+      </div>
       <div className="md:grid grid-cols-1 md:grid-cols-3 gap-6 ">
         <div className="md:hidden max-w-[100vw] mb-6 overflow-x-scroll md:max-w-full md:overflow-x-visible  ">
           <ShortcutsMenu />
@@ -77,7 +81,7 @@ export default function Home() {
             <div className="flex justify-between">
               <h2 className="text-h2 font-bold mb-6">Pedidos en tu zona</h2>
               <Link
-                href="/servicios"
+                href="/pedidos"
                 className="flex items-center mt-[-10] text-primary font-bold text-body"
               >
                 Ver todo <ChrevronIcon style="fill-primary " />

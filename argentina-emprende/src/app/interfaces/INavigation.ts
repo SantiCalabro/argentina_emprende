@@ -3,5 +3,6 @@ interface INavigation {
   section: string;
   isActive: boolean;
   link: string;
+  icon: React.ReactNode;
 }
 export default INavigation;

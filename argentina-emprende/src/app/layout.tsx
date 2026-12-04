@@ -4,6 +4,8 @@ import "./globals.css";
 import DesktopMenu from "./components/DesktopMenu";
 import MobileMenu from "./components/MobileMenu";
 
+import MobileMenuShortcuts from "./components/MobileMenuShortcuts";
+
 const lato = Lato({
   subsets: ["latin"],
   weight: ["400", "700", "900"],
@@ -31,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {children}
             </div>
           </div>
+          <MobileMenuShortcuts />
         </div>
       </body>
     </html>

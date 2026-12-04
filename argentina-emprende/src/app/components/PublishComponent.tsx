@@ -41,7 +41,7 @@ export default function PublishComponent() {
       <p className="uppercase text-overline text-gray-2 font-bold">
         ¿Qué querés publicar?
       </p>
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-2">
         {options && options.map((el, i) => <Option key={i} props={el} />)}
       </div>
     </div>

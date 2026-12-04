@@ -30,11 +30,12 @@
   --background: #ffffff;
   --white: #ffffff;
   --foreground: #171717;
-  --soft-pink: #e6cfe8;
+  --soft-pink: #f3e8f4;
   --primary: #83388a;
   --primary-hover: #4f1967;
   --violet: #3d0057;
   --highlight: #e20e65;
+  --highlight-soft: #fde6ef;
   --success-light: #e2f4ea;
   --success: #14724a;
   --error-light: #fbe3e5;
@@ -90,6 +91,7 @@
   --color-soft-pink: var(--soft-pink);
   --color-violet: var(--violet);
   --color-highlight: var(--highlight);
+  --color-highlight-soft: var(--highlight-soft);
   --color-success-light: var(--success-light);
   --color-success: var(--success);
   --color-error-light: var(--error-light);

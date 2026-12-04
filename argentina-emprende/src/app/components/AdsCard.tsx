@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function AdsCard() {
   return (
-    <div className="flex flex-col bg-soft-pink rounded-lg p-6">
+    <div className="flex flex-col bg-highlight-soft rounded-lg p-6">
       <div className="flex flex-col gap-2">
         <p className="uppercase text-caption text-highlight">Auspicio</p>
         <div className="relative rounded-lg overflow-hidden w-full h-[150px]">

@@ -20,7 +20,7 @@ export default function ServiceProviderRanking({
           <div className="flex items-center gap-2 ">
             {props.categories &&
               props.categories.map((el, i) => (
-                <p className="text-body text-gray-2  ">
+                <p key={i} className="text-body text-gray-2  ">
                   {i !== props.categories.length - 1 ? `${el} ·` : el}
                 </p>
               ))}

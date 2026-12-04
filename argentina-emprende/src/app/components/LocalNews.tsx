@@ -33,7 +33,7 @@ export default function LocalNews() {
   return (
     <div className="bg-white p-4 rounded-lg border border-gray flex flex-col gap-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-h2 text-dark font-bold">Noticias locales</h2>
+        <h3 className="text-h3 text-dark font-bold">Noticias locales</h3>
         <Link href="/noticias" className="text-primary font-bold">
           Ver todas
         </Link>

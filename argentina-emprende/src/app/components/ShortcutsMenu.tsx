@@ -55,7 +55,7 @@ export default function ShortcutsMenu() {
     },
   ];
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex items-center gap-6 pb-6 md:gap-14">
       {menu &&
         menu.map((el, i) => (
           <Shortcuts

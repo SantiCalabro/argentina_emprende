@@ -15,7 +15,7 @@ export default function NewBox({
   return (
     <Link href={link}>
       <div className="flex items-center gap-4">
-        <div className=" rounded-lg overflow-hidden min-w-[100px] h-[100px] relative">
+        <div className=" rounded-md overflow-hidden min-w-[72px] h-[72px] relative">
           <Image
             src={exampleImage}
             alt="Example image"
@@ -24,10 +24,10 @@ export default function NewBox({
           />
         </div>
         <div className="flex flex-col gap-2">
-          <p className="text-highlight uppercase font-bold text-body">
+          <p className="text-highlight uppercase font-bold text-overline">
             {source}
           </p>
-          <h3 className="text-dark text-h3 font-bold">{title}</h3>
+          <h3 className="text-dark text-title font-bold">{title}</h3>
           <span className="text-body-sm text-gray-2">{created_at}</span>
         </div>
       </div>

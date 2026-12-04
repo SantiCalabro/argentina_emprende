@@ -20,30 +20,30 @@ export default function RequestCard({ request }: { request: IRequest }) {
         <h3 className="text-h3 font-bold text-dark">{request.title}</h3>
         <p className="max-w-[500px] text-body">{request.description}</p>
       </div>
+      <div className="flex gap-1 items-center">
+        <MarkerIcon style="w-4 fill-gray-2" />
+        <span className="text-body-sm">{request.locations}</span>
+      </div>
       <div className="flex items-center gap-4">
         <div className="flex gap-1 items-center">
-          <MarkerIcon style="w-4 fill-gray-2" />
-          <span>{request.locations}</span>
-        </div>
-        <div className="flex gap-1 items-center">
           <ClockIcon style="w-4 fill-gray-2" />
-          <span>hace {request.created_at}</span>
+          <span className="text-body-sm">hace {request.created_at}</span>
         </div>
         <div className="flex gap-1 items-center">
           <UsersIcon style="w-4 fill-gray-2" />
-          <span>{request.applicants} postulantes</span>
+          <span className="text-body-sm">{request.applicants} postulantes</span>
         </div>
       </div>
       <div className="border-t border-gray pt-2 flex items-center justify-between">
         <div className="flex items-center  gap-1">
-          <div className=" w-8 h-8 rounded-full flex justify-center items-center bg-gray-1">
+          <div className=" font-bold w-8 h-8 rounded-full flex justify-center items-center bg-gray-1">
             SC
           </div>
-          <span className="text-body-sm">{request.username}</span>
+          <span className="text-body-sm font-bold">{request.username}</span>
         </div>
         <div className="flex gap-1 items-center">
-          <CalendarIcon style="w-4 fill-gray-2" />
-          <span>{request.deadline}</span>
+          <CalendarIcon style="w-4 fill-gray-2 " />
+          <span className="text-body text-gray-2">{request.deadline}</span>
         </div>
       </div>
     </div>

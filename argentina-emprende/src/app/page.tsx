@@ -34,60 +34,66 @@ export default function Home() {
     }
   };
   return (
-    <div className="flex flex-col p-10 gap-10 ">
+    <div className="flex flex-col p-4 md:p-10 gap-10 ">
       <TopBar />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div className="md:grid grid-cols-1 md:grid-cols-3 gap-6 ">
+        <div className="md:hidden max-w-[100vw] mb-6 overflow-x-scroll md:max-w-full md:overflow-x-visible  ">
+          <ShortcutsMenu />
+        </div>
         <div className="md:col-span-2">
           <Slider slide={slides[activeItem]} handleSlide={handleSlide} />
         </div>
-        <div className="md:col-span-1">
+
+        <div className="hidden md:block md:col-span-1">
           <AdsCard />
         </div>
       </div>
-      <ShortcutsMenu />
 
-      <div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          <div className="flex flex-col w-full md:col-span-2 gap-20">
-            <div className="flex flex-col">
-              <div className="flex justify-between">
-                <h2 className="text-h2 font-bold mb-6">Servicios destacados</h2>
-                <Link
-                  href="/servicios"
-                  className="flex items-center mt-[-10] text-primary font-bold text-body"
-                >
-                  Ver todo <ChrevronIcon style="fill-primary " />
-                </Link>
-              </div>
-              <div className=" flex gap-4 ">
-                {services.map((el, i) => (
-                  <ServiceCard key={i} service={el} />
-                ))}
-              </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="flex flex-col w-full md:col-span-2 gap-20">
+          <div className="flex flex-col ">
+            <div className="hidden md:block max-w-[100vw] overflow-x-scroll md:max-w-full md:overflow-x-visible  ">
+              <ShortcutsMenu />
             </div>
-
-            <div className="flex flex-col">
-              <div className="flex justify-between">
-                <h2 className="text-h2 font-bold mb-6">Servicios destacados</h2>
-                <Link
-                  href="/servicios"
-                  className="flex items-center mt-[-10] text-primary font-bold text-body"
-                >
-                  Ver todo <ChrevronIcon style="fill-primary " />
-                </Link>
-              </div>
-              <div className="flex gap-4">
-                {requests.map((el, i) => (
-                  <RequestCard key={i} request={el} />
-                ))}
-              </div>
+            <div className="flex justify-between md:mt-20 md:mb-0 mb-6">
+              <h2 className="text-h2 font-bold md:mb-10">
+                Servicios destacados
+              </h2>
+              <Link
+                href="/servicios"
+                className="flex items-center md:mt-[-10] text-primary font-bold text-body"
+              >
+                Ver todo <ChrevronIcon style="fill-primary " />
+              </Link>
+            </div>
+            <div className=" grid gap-4 grid-cols-1 md:grid-cols-3 md:overflow-visible overflow-x-scroll ">
+              {services.map((el, i) => (
+                <ServiceCard key={i} service={el} />
+              ))}
             </div>
           </div>
-          <div className=" flex flex-col gap-8">
-            <ActivityResume />
-            <LocalNews />
-            <BestRankedProviders />
+
+          <div className="flex flex-col">
+            <div className="flex justify-between">
+              <h2 className="text-h2 font-bold mb-6">Pedidos en tu zona</h2>
+              <Link
+                href="/servicios"
+                className="flex items-center mt-[-10] text-primary font-bold text-body"
+              >
+                Ver todo <ChrevronIcon style="fill-primary " />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2  gap-4 ">
+              {requests.map((el, i) => (
+                <RequestCard key={i} request={el} />
+              ))}
+            </div>
           </div>
+        </div>
+        <div className=" flex flex-col gap-8">
+          <ActivityResume />
+          <LocalNews />
+          <BestRankedProviders />
         </div>
       </div>
     </div>

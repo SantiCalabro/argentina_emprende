@@ -7,7 +7,7 @@ const requests: IRequest[] = [
     title: "Pérdida de agua en el baño",
     description:
       "Gotea la canilla de la ducha y hay humedad en la pared. Necesito que alguien lo revise esta semana.",
-    locations: ["San Clemente del Tuyú"],
+    locations: ["San Clemente"],
     created_at: "2 h",
     applicants: 5,
     username: "Santiago Calabró",
@@ -19,7 +19,7 @@ const requests: IRequest[] = [
     title: "Pérdida de agua en el baño",
     description:
       "Gotea la canilla de la ducha y hay humedad en la pared. Necesito que alguien lo revise esta semana.",
-    locations: ["San Clemente del Tuyú"],
+    locations: ["San Clemente"],
     created_at: "2 h",
     applicants: 5,
     username: "Santiago Calabró",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Lato } from "next/font/google";
 import "./globals.css";
 import DesktopMenu from "./components/DesktopMenu";
+import MobileMenu from "./components/MobileMenu";
 
 const lato = Lato({
   subsets: ["latin"],
@@ -22,7 +23,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${lato.variable} ${lato.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col ">
-        <div className="flex bg-gradient-brand ">
+        <div className="flex bg-white md:bg-gradient-brand flex-col md:flex-row">
+          <MobileMenu />
           <DesktopMenu />
           <div className="p-4 w-full">
             <div className="bg-background w-full h-full rounded-lg">

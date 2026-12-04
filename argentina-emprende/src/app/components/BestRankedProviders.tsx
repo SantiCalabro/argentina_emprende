@@ -31,7 +31,7 @@ export default function BestRankedProviders() {
       {providers &&
         providers
           .slice(0, 3)
-          .map((el, i) => <ServiceProviderRanking props={el} />)}
+          .map((el, i) => <ServiceProviderRanking key={i} props={el} />)}
     </div>
   );
 }

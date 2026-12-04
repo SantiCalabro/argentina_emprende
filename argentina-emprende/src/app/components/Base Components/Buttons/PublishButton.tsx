@@ -1,8 +1,15 @@
 import React from "react";
 
-export default function PublishButton() {
+export default function PublishButton({
+  handleButton,
+}: {
+  handleButton: () => void;
+}) {
   return (
-    <button className="flex pl-3 pr-4 py-2 rounded-full bg-gradient-brand text-background gap-1 font-bold text-tag items-center w-fit hover:translate-y-[-3px] transition duration-250 cursor-pointer">
+    <button
+      onClick={handleButton}
+      className="flex pl-3 pr-4 py-2 rounded-full bg-gradient-brand text-background gap-1 font-bold text-tag items-center w-fit hover:translate-y-[-3px] transition duration-250 cursor-pointer"
+    >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"

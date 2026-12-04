@@ -9,7 +9,7 @@ export default function Notifications({
 }) {
   return (
     <div className="flex">
-      <div className="bg-soft-bg w-7 h-7 rounded-full flex items-center justify-center">
+      <div className="bg-white/30 md:bg-soft-bg w-7 h-7 rounded-full flex items-center justify-center">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"

@@ -12,7 +12,7 @@ export default function ServiceCard({ service }: { service: IService }) {
     setActive((prev) => !active);
   };
   return (
-    <div className="flex flex-col border border-gray w-fit rounded-lg overflow-hidden shadow-[0_2px_8px_0_rgba(61,0,87,0.06)] ">
+    <div className="flex flex-col border border-gray w-full rounded-lg overflow-hidden shadow-[0_2px_8px_0_rgba(61,0,87,0.06)]  ">
       <div className="bg-soft-pink h-50 w-full flex justify-end p-4 ">
         <div
           onClick={handleToggle}
@@ -25,7 +25,7 @@ export default function ServiceCard({ service }: { service: IService }) {
           />
         </div>
       </div>
-      <div className="p-6 flex flex-col gap-2">
+      <div className="p-4 flex flex-col gap-2">
         <p className="uppercase text-primary font-bold text-overline">
           {service.category}
         </p>

@@ -11,10 +11,10 @@ export default function Slider({
   handleSlide: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }) {
   return (
-    <div className="relative flex items-center justify-center p-10 rounded-xl bg-gradient-brand w-full h-full gap-10">
+    <div className="relative flex  items-center justify-center p-6 md:p-10 rounded-xl bg-gradient-brand w-full h-full gap-10">
       <button
         name="prev"
-        className="p-2 absolute left-[-20px] rounded-full cursor-pointer bg-soft-pink transform rotate-180"
+        className=" p-1 md:p-2 absolute left-[-20px] rounded-full cursor-pointer bg-soft-pink transform rotate-180"
         onClick={handleSlide}
       >
         <svg
@@ -32,7 +32,9 @@ export default function Slider({
           {slide.source}
         </p>
         <h2 className="font-bold text-white text-h1">{slide.title}</h2>
-        <p className="text-body text-soft-pink">{slide.paragraph}</p>
+        <p className="hidden md:block text-body text-soft-pink">
+          {slide.paragraph}
+        </p>
 
         <Link
           href="/noticias/guia-temporada"
@@ -42,7 +44,7 @@ export default function Slider({
         </Link>
       </div>
 
-      <div className="relative overflow-hidden rounded-lg w-full h-full">
+      <div className="relative  max-sm:hidden overflow-hidden rounded-lg w-full h-full">
         <Image
           src={imageExample}
           alt="Lorem ipsum"
@@ -52,7 +54,7 @@ export default function Slider({
       </div>
       <button
         name="next"
-        className="p-2 absolute right-[-20px] rounded-full cursor-pointer bg-soft-pink"
+        className="p-1 md:p-2 absolute right-[-20px] rounded-full cursor-pointer bg-soft-pink"
         onClick={handleSlide}
       >
         <svg

@@ -1,0 +1,26 @@
+import React from "react";
+
+export default function SwitchToggle({
+  label,
+  style,
+}: {
+  label: string;
+  style: string;
+}) {
+  return (
+    <div className={`flex items-center gap-2 ${style}`}>
+      <label
+        htmlFor="switch-link"
+        className=" antialiased text-base cursor-pointer text-dark font-bold text-body-sm"
+      >
+        {label}
+      </label>
+      <input
+        id="switch-link"
+        type="checkbox"
+        // checked={true}
+        className="appearance-none relative inline-block rounded-full w-12 h-6 cursor-pointer before:inline-block before:absolute before:top-0 before:left-0 before:w-full before:h-full before:rounded-full before:bg-stone-200 before:transition-colors before:duration-200 before:ease-in after:absolute after:top-2/4 after:left-0 after:-translate-y-2/4 after:w-6 after:h-6 after:border after:border-stone-200 after:bg-white after:rounded-full checked:after:translate-x-full after:transition-all after:duration-200 after:ease-in disabled:opacity-50 disabled:cursor-not-allowed dark:after:bg-white checked:before:bg-primary checked:after:border-primary"
+      />
+    </div>
+  );
+}

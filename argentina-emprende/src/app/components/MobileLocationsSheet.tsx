@@ -18,7 +18,7 @@ export default function MobileLocationsSheet({
     "Mar de Ajó",
   ];
   return (
-    <div className="absolute top-0 left-0 flex flex-end bg-primary/60 w-full h-[100vh] z-999">
+    <div className="fixed top-0 left-0 flex flex-end bg-primary/60 w-full h-[100vh] z-999">
       <div className="relative">
         <div className="absolute bottom-0 left-0  bg-white flex flex-col px-5 py-6 rounded-tr-lg rounded-tl-lg gap-4 w-[100vw] h-fit">
           <div className="flex items-center justify-between">

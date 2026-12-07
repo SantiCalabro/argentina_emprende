@@ -32,7 +32,9 @@ export default function ServiceCard({ service }: { service: IService }) {
         <h3 className="text-title font-bold">{service.title}</h3>
         <div className="flex items-center  gap-2">
           <UserAvatar initials="JP" />
-          <span className="text-body-sm">{service.username}</span>
+          <span className="text-body-sm">
+            {service.user.first_name} {service.user.last_name}
+          </span>
         </div>
         <div className="flex gap-2 items-center">
           <div className="flex gap-1">
@@ -42,20 +44,18 @@ export default function ServiceCard({ service }: { service: IService }) {
             <StarIcon style="" />
             <StarIcon style="" />
           </div>
-          <span className="text">
-            {`${service.ranking} ${service.totalReviews}`}{" "}
-          </span>
+          {service.review && (
+            <span className="text">{service.review.rating} </span>
+          )}
         </div>
         <div className="flex flex-col border-t border-gray-1 pt-2">
           <div className="flex items-center gap-2">
             <span className="text-caption">Desde</span>
-            <span className="text-title font-bold">
-              ${service.starting_price}
-            </span>
+            <span className="text-title font-bold">${service.price_from}</span>
           </div>
           <div className="flex items-center">
             <MarkerIcon style="fill-gray-2 w-4" />
-            <span className="text-caption">{`${service.locations[0]} y ${service.locations.length - 1} más`}</span>
+            {/* <span className="text-caption">{`${service.locations[0]} y ${service.locations.length - 1} más`}</span> */}
           </div>
         </div>
       </div>

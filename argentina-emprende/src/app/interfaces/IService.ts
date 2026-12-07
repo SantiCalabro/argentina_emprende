@@ -1,11 +1,20 @@
+import IReview from "./IReview";
+import IUser from "./IUser";
+
 interface IService {
   category: string;
+  community_id: string;
+  createdAt: string;
+  description: string;
+  id: string;
+  is_active: boolean;
+  is_hidden: boolean;
+  price_from: number;
   title: string;
-  username: string;
-  ranking: number;
-  totalReviews: number;
-  starting_price: number;
-  locations: string[];
+  updatedAt: string;
+  user_id: string;
+  user: IUser;
+  review: IReview;
 }
 
 export default IService;

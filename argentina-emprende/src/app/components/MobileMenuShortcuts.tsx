@@ -1,22 +1,20 @@
 "use client";
 import React, { useState } from "react";
 import BaseMenuMobile from "./BaseMenuMobile";
-import MobileLocationsSheet from "./MobileLocationsSheet";
 
 export default function MobileMenuShortcuts() {
   const [sheet, setSheet] = useState("");
 
-  const handleMenu = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (e.currentTarget.name === "Close") {
+  const handleMenu = (action: string) => {
+    if (action === "Close") {
       setSheet("");
     } else {
-      setSheet(e.currentTarget.name);
+      setSheet(action);
     }
   };
   return (
     <div>
-      <BaseMenuMobile handleMenu={handleMenu} />
-      {sheet === "Publicar" && <MobileLocationsSheet handleMenu={handleMenu} />}
+      <BaseMenuMobile handleMenu={handleMenu} activeSheet={sheet} />
     </div>
   );
 }

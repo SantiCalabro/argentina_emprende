@@ -8,7 +8,7 @@ export default function Option({ props }: { props: IOption }) {
     <>
       {props.active ? (
         <Link href={props.link}>
-          <div className="flex items-center gap-3 rounded-sm cursor-pointer hover:bg-soft-bg transition duration-250 p-2">
+          <div className="flex items-center gap-3 rounded-sm cursor-pointer hover:bg-soft-bg transition duration-250 py-2 md:p-2">
             <div
               className={`bg-soft-pink rounded-sm flex items-center justify-center p-2`}
             >
@@ -23,7 +23,7 @@ export default function Option({ props }: { props: IOption }) {
           </div>
         </Link>
       ) : (
-        <div className="flex items-center gap-3 rounded-md p-2">
+        <div className="flex items-center gap-3 rounded-md py-2 md:p-2">
           <div
             className={`bg-gray rounded-sm flex items-center justify-center p-2`}
           >

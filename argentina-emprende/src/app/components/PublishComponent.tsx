@@ -37,8 +37,8 @@ export default function PublishComponent() {
     },
   ];
   return (
-    <div className="rounded-md bg-white border border-gray flex flex-col p-3 gap-3 w-fit  shadow-[0_2px_8px_0_rgba(61,0,87,0.06)]">
-      <p className="uppercase text-overline text-gray-2 font-bold">
+    <div className="absolute bottom-0 left-0 z-100 md:relative rounded-md bg-white border border-gray flex flex-col p-6 pb-28 md:pb-3 md:p-3 gap-3 w-full md:w-fit  shadow-[0_2px_8px_0_rgba(61,0,87,0.06)]">
+      <p className="uppercase text-overline text-gray-2 font-bold md:mb-0">
         ¿Qué querés publicar?
       </p>
       <div className="flex flex-col gap-2">

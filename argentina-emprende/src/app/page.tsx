@@ -34,7 +34,7 @@ export default function Home() {
     }
   };
   return (
-    <div className="flex flex-col p-4 md:p-10 gap-10 ">
+    <div className="flex flex-col pt-4 pb-24 px-4 md:p-10 gap-10 ">
       <TopBar />
       <div>
         <h2 className="text-display text-dark font-bold">Hola, María</h2>

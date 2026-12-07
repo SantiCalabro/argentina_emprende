@@ -12,7 +12,7 @@ export default function MobileMenuItem({
   icon: React.ReactNode;
   link: string;
   active: boolean;
-  handleMenu: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  handleMenu: (action: string) => void;
 }) {
   return (
     <>
@@ -31,7 +31,7 @@ export default function MobileMenuItem({
         <div className="flex flex-col justify-content items-center gap-1 bg-gradient  ">
           <button
             name="Publicar"
-            onClick={handleMenu}
+            onClick={() => handleMenu("Publicar")}
             className="bg-gradient-brand p-2 rounded-full flex items-center justify-center"
           >
             {icon}

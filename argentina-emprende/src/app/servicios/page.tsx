@@ -2,44 +2,70 @@
 import React, { useEffect, useState } from "react";
 import TopBar from "../components/TopBar";
 import Link from "next/link";
-import Input from "../components/Base Components/Input";
-import SwitchToggle from "../components/Base Components/SwitchToggle";
+
 import ServiceCard from "../components/ServiceCard.tsx";
 import fetchApi from "../utils/fetchApi.ts";
 import ICategories from "../interfaces/ICategories.ts";
-import ILocation from "../interfaces/Ilocation.ts";
+import ILocation from "../interfaces/ILocation.ts";
 import IService from "../interfaces/IService.ts";
+import ServiceFilters from "../components/ServiceFilters.tsx";
 
 export default function Servicios() {
   const [categories, setCategories] = useState<ICategories[]>([]);
   const [locations, setLocations] = useState<ILocation[]>([]);
   const [services, setServices] = useState<IService[]>([]);
+  const [serviceCards, setServiceCards] = useState<IService[]>(services);
+  const [filters, setFilters] = useState({
+    location: "",
+    category: "",
+  });
+
+  type FilterType = "category" | "location";
 
   useEffect(() => {
     async function fetchCategories() {
       const apiCategories = await fetchApi("categories");
-      const apiLocations = await fetchApi("locations");
+      const apiLocations = await fetchApi(
+        "locations/community/8d506d5b-d888-4252-b882-080892d74030",
+      );
       const apiServices = await fetchApi(
-        "services/community/a01e013f-5553-4560-a07f-d7bed2c431d0",
+        "services/community/8d506d5b-d888-4252-b882-080892d74030",
       );
       setCategories(apiCategories);
       setLocations(apiLocations);
       setServices(apiServices);
-      console.log(apiServices);
+      setServiceCards(apiServices);
     }
     fetchCategories();
     return () => {
       setCategories([]);
+      setLocations([]);
+      setServiceCards([]);
     };
   }, []);
 
-  const orderBy: string[] = [
-    "Mejor calificados",
-    "Más reseñas",
-    "Más recientes",
-    "Menor precio",
-    "Mayor precio",
-  ];
+  const handleFilter = (
+    e:
+      | React.ChangeEvent<HTMLSelectElement>
+      | React.MouseEvent<HTMLButtonElement>,
+    type: FilterType,
+  ) => {
+    const value = e.currentTarget.value;
+    const newFilters = { ...filters, [type]: value };
+    setFilters(newFilters);
+
+    const filtered = services.filter((el) => {
+      const matchesLocation =
+        !newFilters.location ||
+        el.locations.some((location) => location.name === newFilters.location);
+
+      const matchesCategory =
+        !newFilters.category || el.category === newFilters.category;
+
+      return matchesLocation && matchesCategory;
+    });
+    setServiceCards(filtered);
+  };
   return (
     <div className="p-6 flex flex-col gap-10">
       <TopBar />
@@ -50,7 +76,7 @@ export default function Servicios() {
             <p className="text-gray-2 text-body">
               {services.length === 1
                 ? "1 servicio ofrecido"
-                : `${services.length} "servicios ofrecidos"`}{" "}
+                : `${services.length} servicios ofrecidos`}{" "}
               en La Costa
             </p>
           )}
@@ -67,6 +93,10 @@ export default function Servicios() {
           categories.map((el, i) => (
             <button
               key={i}
+              name="categories"
+              value={el.name}
+              id={el.id}
+              onClick={(e) => handleFilter(e, "category")}
               className="transition duration-250 px-3 py-2 border border-gray text-caption font-bold text-dark rounded-full bg-white hover:bg-soft-bg"
             >
               {el.name}
@@ -78,24 +108,15 @@ export default function Servicios() {
           <div className="head flex items-center ">
             <h3 className="text-h3 text-dark font-bold">Filtros</h3>
           </div>
-          <div className="filters flex flex-col mt-6 gap-6 ">
-            <Input
-              options={locations}
-              label="Localidades"
-              defaultOption="Todas"
-            />
-            {/* <Input options={orderBy} label="Ordenar por" defaultOption="" /> */}
-
-            <SwitchToggle style="justify-between" label="Solo disponibles" />
-            <button className="font-bold text-caption text-primary text-left">
-              Limpiar filtros
-            </button>
-          </div>
+          <ServiceFilters
+            locations={locations}
+            handleFilter={(e) => handleFilter(e, "location")}
+          />
         </div>
         <div className="md:col-span-3 ">
           <div className=" grid gap-4 grid-cols-1 md:grid-cols-3 md:overflow-visible overflow-x-scroll ">
-            {services &&
-              services.map((el, i) => <ServiceCard key={i} service={el} />)}
+            {serviceCards &&
+              serviceCards.map((el, i) => <ServiceCard key={i} service={el} />)}
           </div>
         </div>
       </div>

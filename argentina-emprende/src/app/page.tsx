@@ -1,12 +1,12 @@
 "use client";
 import RequestCard from "./components/RequestCard.tsx";
 import ServiceCard from "./components/ServiceCard.tsx";
-import services from "./utils/services.ts";
+
 import Slider from "./components/Slider.tsx";
 import TopBar from "./components/TopBar.tsx";
 import slides from "./utils/slides.ts";
 import requests from "./utils/requests.ts";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AdsCard from "./components/AdsCard.tsx";
 import ShortcutsMenu from "./components/ShortcutsMenu.tsx";
 import ChrevronIcon from "./components/icons/ChrevronIcon.tsx";
@@ -14,10 +14,25 @@ import Link from "next/link";
 import ActivityResume from "./components/ActivityResume.tsx";
 import LocalNews from "./components/LocalNews.tsx";
 import BestRankedProviders from "./components/BestRankedProviders.tsx";
+import fetchApi from "./utils/fetchApi.ts";
+import IService from "./interfaces/IService.ts";
 
 export default function Home() {
   const [activeItem, setActiveItem] = useState(0);
+  const [services, setServices] = useState<IService[]>([]);
+  useEffect(() => {
+    async function fetchServices() {
+      const apiServices = await fetchApi(
+        "services/community/8d506d5b-d888-4252-b882-080892d74030",
+      );
 
+      setServices(apiServices);
+    }
+    fetchServices();
+    return () => {
+      setServices([]);
+    };
+  }, []);
   const handleSlide = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (e.currentTarget.name === "next") {
       if (activeItem !== slides.length - 1) {

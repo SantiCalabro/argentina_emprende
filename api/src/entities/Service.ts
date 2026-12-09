@@ -5,7 +5,9 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   ManyToOne,
+  ManyToMany,
   JoinColumn,
+  JoinTable,
   Relation,
   OneToMany,
   OneToOne,
@@ -14,6 +16,7 @@ import { User } from "./User";
 import { ServicePortfolio } from "./ServicePortfolio";
 import { FavoriteService } from "./FavoriteService";
 import { Review } from "./Review";
+import { Location } from "./Location";
 
 @Entity({ name: "services" })
 export class Service {
@@ -55,6 +58,14 @@ export class Service {
   })
   @JoinColumn({ name: "user_id" })
   user: Relation<User>;
+
+  @ManyToMany(() => Location, (location) => location.services)
+  @JoinTable({
+    name: "service_locations",
+    joinColumn: { name: "service_id", referencedColumnName: "id" },
+    inverseJoinColumn: { name: "location_id", referencedColumnName: "id" },
+  })
+  locations: Relation<Location[]>;
 
   @OneToMany(
     () => ServicePortfolio,

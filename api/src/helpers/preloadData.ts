@@ -1,4 +1,20 @@
 import { communityModule } from "./modules";
+
+import { categoriesData, communitiesData } from "./seed/geography";
+import { usersData, providerProfilesData } from "./seed/people";
+import {
+  jobsData,
+  servicesData,
+  portfoliosData,
+  applicationsData,
+  reviewsData,
+  favoriteJobsData,
+  favoriteServicesData,
+  jobImagesData,
+  portfolioImagesData,
+  servicePortfolioData,
+} from "./seed/listings";
+
 import { createCategoryService } from "../services/categoryService";
 import { createCommunityService } from "../services/communityService";
 import { createLocationService } from "../services/locationService";
@@ -17,6 +33,8 @@ import { createServicePortfolioService } from "../services/servicePortfolioServi
 
 export const preloadData = async () => {
   try {
+    // Si ya existe la comunidad semilla, asumimos que el seed ya corrió
+    // antes y no volvemos a insertar nada (evita duplicados en reinicios).
     const alreadySeeded = await communityModule.exists({
       where: { slug: "partido-de-la-costa" },
     });
@@ -26,156 +44,192 @@ export const preloadData = async () => {
       return;
     }
 
-    const plomeria = await createCategoryService({
-      name: "Plomería",
-      slug: "plomeria",
-    });
+    // 1. Categorías — no dependen de nada.
+    const categoryIdBySlug = new Map<string, string>();
+    for (const category of categoriesData) {
+      const created = await createCategoryService(category);
+      categoryIdBySlug.set(category.slug, created.id);
+    }
 
-    const disenoWeb = await createCategoryService({
-      name: "Diseño Web",
-      slug: "diseno-web",
-    });
+    // 2. Comunidades + localidades — las localidades dependen de la comunidad.
+    const communityIdBySlug = new Map<string, string>();
+    const locationIdByName = new Map<string, string>();
+    const communityIdByLocationName = new Map<string, string>();
 
-    const partidoDeLaCosta = await createCommunityService({
-      name: "Partido de la Costa",
-      slug: "partido-de-la-costa",
-      is_active: true,
-    });
+    for (const community of communitiesData) {
+      const createdCommunity = await createCommunityService({
+        name: community.name,
+        slug: community.slug,
+        is_active: community.is_active,
+      });
+      communityIdBySlug.set(community.slug, createdCommunity.id);
 
-    const sanClemente = await createLocationService({
-      name: "San Clemente del Tuyú",
-      province: "Buenos Aires",
-      community_id: partidoDeLaCosta.id,
-    });
+      for (const location of community.locations) {
+        const createdLocation = await createLocationService({
+          name: location.name,
+          province: location.province,
+          community_id: createdCommunity.id,
+        });
+        locationIdByName.set(location.name, createdLocation.id);
+        communityIdByLocationName.set(location.name, createdCommunity.id);
+      }
+    }
 
-    const santaTeresita = await createLocationService({
-      name: "Santa Teresita",
-      province: "Buenos Aires",
-      community_id: partidoDeLaCosta.id,
-    });
+    // 3. Usuarios — dependen de comunidad + localidad.
+    const userIdByEmail = new Map<string, string>();
+    for (const user of usersData) {
+      const createdUser = await createUserService({
+        community_id: communityIdByLocationName.get(user.locationName)!,
+        location_id: locationIdByName.get(user.locationName)!,
+        first_name: user.first_name,
+        last_name: user.last_name,
+        whatsapp: user.whatsapp,
+        birth_date: user.birth_date,
+        avatar_url: null,
+        cv_url: null,
+        role: user.role,
+        is_suspended: false,
+        email: user.email,
+      });
+      userIdByEmail.set(user.email, createdUser.id);
+    }
 
-    const juan = await createUserService({
-      community_id: partidoDeLaCosta.id,
-      location_id: sanClemente.id,
-      first_name: "Juan",
-      last_name: "Pérez",
-      whatsapp: "+5491100000001",
-      birth_date: "1990-05-10",
-      avatar_url: null,
-      cv_url: null,
-      role: "user",
-      is_suspended: false,
-      email: "juan@example.com",
-    });
+    // 4. Perfiles de proveedor — dependen de un usuario.
+    // Tienen que existir, con is_available en true, ANTES de los services
+    // de abajo: createServiceService lo valida.
+    for (const profile of providerProfilesData) {
+      await createProviderProfileService({
+        user_id: userIdByEmail.get(profile.userEmail)!,
+        description: profile.description,
+        is_available: true,
+      });
+    }
 
-    const maria = await createUserService({
-      community_id: partidoDeLaCosta.id,
-      location_id: sanClemente.id,
-      first_name: "María",
-      last_name: "Gómez",
-      whatsapp: "+5491100000002",
-      birth_date: "1988-03-22",
-      avatar_url: null,
-      cv_url: null,
-      role: "user",
-      is_suspended: false,
-      email: "maria@example.com",
-    });
+    // 5. Jobs — dependen de usuario + comunidad + categoría + localidad.
+    const jobIdByTitle = new Map<string, string>();
+    for (const job of jobsData) {
+      const createdJob = await createJobService({
+        user_id: userIdByEmail.get(job.posterEmail)!,
+        community_id: communityIdByLocationName.get(job.locationName)!,
+        category_id: categoryIdBySlug.get(job.categorySlug)!,
+        location_id: locationIdByName.get(job.locationName)!,
+        title: job.title,
+        description: job.description,
+        status: "open",
+        deadline: job.deadline,
+        is_hidden: false,
+      });
+      jobIdByTitle.set(job.title, createdJob.id);
+    }
 
-    const lucia = await createUserService({
-      community_id: partidoDeLaCosta.id,
-      location_id: santaTeresita.id,
-      first_name: "Lucía",
-      last_name: "Fernández",
-      whatsapp: "+5491100000003",
-      birth_date: "1995-11-02",
-      avatar_url: null,
-      cv_url: null,
-      role: "user",
-      is_suspended: false,
-      email: "lucia@example.com",
-    });
+    // 6. Services — dependen de un usuario con perfil de proveedor
+    // disponible, y ahora pueden tener varias localidades a la vez.
+    const serviceIdByTitle = new Map<string, string>();
+    const providerEmailByServiceTitle = new Map<string, string>();
+    for (const service of servicesData) {
+      // Todas las localidades de un mismo service están en la misma
+      // comunidad en estos datos, así que alcanza con mirar la primera.
+      const communityId = communityIdByLocationName.get(
+        service.locationNames[0],
+      )!;
+      const locationIds = service.locationNames.map(
+        (name) => locationIdByName.get(name)!,
+      );
 
-    await createProviderProfileService({
-      user_id: maria.id,
-      description: "Diseñadora web freelance con 5 años de experiencia",
-      is_available: true,
-    });
+      const createdService = await createServiceService({
+        user_id: userIdByEmail.get(service.providerEmail)!,
+        community_id: communityId,
+        category_id: categoryIdBySlug.get(service.categorySlug)!,
+        location_ids: locationIds,
+        title: service.title,
+        description: service.description,
+        price_from: service.price_from,
+        is_active: true,
+        is_hidden: false,
+      });
+      serviceIdByTitle.set(service.title, createdService.id);
+      providerEmailByServiceTitle.set(service.title, service.providerEmail);
+    }
 
-    const job = await createJobService({
-      user_id: juan.id,
-      community_id: partidoDeLaCosta.id,
-      category_id: plomeria.id,
-      location_id: sanClemente.id,
-      title: "Necesito arreglar una pérdida de agua",
-      description: "Pérdida en la cañería de la cocina, es urgente.",
-      status: "open",
-      deadline: null,
-      is_hidden: false,
-    });
+    // 7. Portfolios — dependen de un usuario.
+    const portfolioIdByTitle = new Map<string, string>();
+    for (const portfolio of portfoliosData) {
+      const createdPortfolio = await createPortfolioService({
+        user_id: userIdByEmail.get(portfolio.ownerEmail)!,
+        title: portfolio.title,
+        description: portfolio.description,
+      });
+      portfolioIdByTitle.set(portfolio.title, createdPortfolio.id);
+    }
 
-    const service = await createServiceService({
-      user_id: maria.id,
-      community_id: partidoDeLaCosta.id,
-      category_id: disenoWeb.id,
-      title: "Diseño de sitios web a medida",
-      description: "Sitios responsivos para emprendimientos locales.",
-      price_from: 50000,
-      is_active: true,
-      is_hidden: false,
-    });
+    // 8. De acá en adelante, nada vuelve a depender de estos ids más abajo.
 
-    const portfolio = await createPortfolioService({
-      user_id: maria.id,
-      title: "Rediseño de e-commerce",
-      description: "Rediseño completo de tienda online para un cliente local.",
-    });
+    for (const application of applicationsData) {
+      await createApplicationService({
+        job_id: jobIdByTitle.get(application.jobTitle)!,
+        applicant_id: userIdByEmail.get(application.applicantEmail)!,
+        cover_letter: application.cover_letter,
+        application_status: "pending",
+      });
+    }
 
-    await createApplicationService({
-      job_id: job.id,
-      applicant_id: lucia.id,
-      cover_letter: "Tengo experiencia en plomería residencial.",
-      application_status: "pending",
-    });
+    for (const review of reviewsData) {
+      const providerEmail = providerEmailByServiceTitle.get(
+        review.serviceTitle,
+      )!;
+      await createReviewService({
+        service_id: serviceIdByTitle.get(review.serviceTitle)!,
+        author_id: userIdByEmail.get(review.authorEmail)!,
+        reviewed_user_id: userIdByEmail.get(providerEmail)!,
+        title: review.title,
+        comment: review.comment,
+        rating: review.rating,
+      });
+    }
 
-    await createReviewService({
-      service_id: service.id,
-      author_id: lucia.id,
-      reviewed_user_id: maria.id,
-      title: "Excelente trabajo",
-      comment: "María entendió exactamente lo que necesitaba.",
-      rating: 5,
-    });
+    for (const favoriteJob of favoriteJobsData) {
+      await createFavoriteJobService({
+        user_id: userIdByEmail.get(favoriteJob.userEmail)!,
+        job_id: jobIdByTitle.get(favoriteJob.jobTitle)!,
+      });
+    }
 
-    await createFavoriteJobService({
-      user_id: lucia.id,
-      job_id: job.id,
-    });
+    for (const favoriteService of favoriteServicesData) {
+      await createFavoriteServiceService({
+        user_id: userIdByEmail.get(favoriteService.userEmail)!,
+        service_id: serviceIdByTitle.get(favoriteService.serviceTitle)!,
+      });
+    }
 
-    await createFavoriteServiceService({
-      user_id: lucia.id,
-      service_id: service.id,
-    });
+    for (const jobImage of jobImagesData) {
+      await createJobImageService({
+        job_id: jobIdByTitle.get(jobImage.jobTitle)!,
+        url: jobImage.url,
+        position: jobImage.position,
+      });
+    }
 
-    await createJobImageService({
-      job_id: job.id,
-      url: "https://picsum.photos/seed/job-1/600/400",
-      position: 1,
-    });
+    for (const portfolioImage of portfolioImagesData) {
+      await createPortfolioImageService({
+        portfolio_item_id: portfolioIdByTitle.get(
+          portfolioImage.portfolioTitle,
+        )!,
+        url: portfolioImage.url,
+        position: portfolioImage.position,
+      });
+    }
 
-    await createPortfolioImageService({
-      portfolio_item_id: portfolio.id,
-      url: "https://picsum.photos/seed/portfolio-1/600/400",
-      position: 1,
-    });
-
-    await createServicePortfolioService({
-      service_id: service.id,
-      portfolio_id: portfolio.id,
-    });
+    for (const link of servicePortfolioData) {
+      await createServicePortfolioService({
+        service_id: serviceIdByTitle.get(link.serviceTitle)!,
+        portfolio_id: portfolioIdByTitle.get(link.portfolioTitle)!,
+      });
+    }
 
     console.log(
-      "Seed completado: 2 categorías, 1 comunidad, 2 localidades, 3 usuarios y sus relaciones.",
+      `Seed completado: ${categoriesData.length} categorías, ${communitiesData.length} comunidades, ` +
+        `${usersData.length} usuarios, ${providerProfilesData.length} proveedores, ${jobsData.length} jobs, ` +
+        `${servicesData.length} services y sus relaciones.`,
     );
   } catch (error) {
     console.error("Error al correr el seed:", error);

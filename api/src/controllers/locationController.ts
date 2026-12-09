@@ -3,6 +3,7 @@ import {
   createLocationService,
   deleteLocationService,
   getLocationByIdService,
+  getLocationsByCommunityService,
   getLocationsService,
   updateLocationService,
 } from "../services/locationService";
@@ -21,6 +22,17 @@ export const getLocations = async (req: Request, res: Response) => {
   try {
     const allLocations = await getLocationsService();
     res.status(200).json(allLocations);
+  } catch (error) {
+    res.status(400).json(error);
+  }
+};
+export const getLocationsByCommunity = async (req: Request, res: Response) => {
+  try {
+    const { community_id } = req.params;
+    if (typeof community_id === "string") {
+      const allLocations = await getLocationsByCommunityService(community_id);
+      res.status(200).json(allLocations);
+    }
   } catch (error) {
     res.status(400).json(error);
   }

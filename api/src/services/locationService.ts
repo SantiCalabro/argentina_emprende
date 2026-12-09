@@ -19,6 +19,16 @@ export const getLocationsService = async (): Promise<Ilocation[]> => {
   const locations = await locationModule.find();
   return locations;
 };
+export const getLocationsByCommunityService = async (community_id: string) => {
+  try {
+    const locations = await locationModule.find({
+      where: { community_id: community_id },
+    });
+    return locations;
+  } catch (error) {
+    return;
+  }
+};
 
 export const getLocationByIdService = async (id: string) => {
   try {

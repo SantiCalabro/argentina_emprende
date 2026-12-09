@@ -11,6 +11,7 @@ export default function ServiceCard({ service }: { service: IService }) {
   const handleToggle = () => {
     setActive((prev) => !active);
   };
+
   return (
     <div className="flex flex-col border border-gray w-full rounded-lg overflow-hidden shadow-[0_2px_8px_0_rgba(61,0,87,0.06)]  ">
       <div className="bg-soft-pink h-50 w-full flex justify-end p-4 ">
@@ -31,7 +32,9 @@ export default function ServiceCard({ service }: { service: IService }) {
         </p>
         <h3 className="text-title font-bold">{service.title}</h3>
         <div className="flex items-center  gap-2">
-          <UserAvatar initials="JP" />
+          <UserAvatar
+            initials={`${service.user.first_name.slice(0, 1)}${service.user.last_name.slice(0, 1)}`}
+          />
           <span className="text-body-sm">
             {service.user.first_name} {service.user.last_name}
           </span>
@@ -55,7 +58,9 @@ export default function ServiceCard({ service }: { service: IService }) {
           </div>
           <div className="flex items-center">
             <MarkerIcon style="fill-gray-2 w-4" />
-            {/* <span className="text-caption">{`${service.locations[0]} y ${service.locations.length - 1} más`}</span> */}
+            <span className="text-caption">
+              {service.locations[0].name} y {service.locations.length - 1} más
+            </span>
           </div>
         </div>
       </div>

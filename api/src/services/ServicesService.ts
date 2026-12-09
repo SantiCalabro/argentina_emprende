@@ -1,7 +1,27 @@
+import { In } from "typeorm";
 import IService from "../interfaces/IService";
-import { serviceModule, providerModule } from "../helpers/modules";
+import {
+  serviceModule,
+  providerModule,
+  locationModule,
+} from "../helpers/modules";
 
 export const createServiceService = async (serviceData: IService) => {
+  const isProvider = await providerModule.exists({
+    where: {
+      user_id: serviceData.user_id,
+      is_available: true,
+    },
+  });
+
+  if (!isProvider) {
+    throw new Error("This user is not a service provider.");
+  }
+
+  const locations = await locationModule.find({
+    where: { id: In(serviceData.location_ids) },
+  });
+
   const service = {
     user_id: serviceData.user_id,
     community_id: serviceData.community_id,
@@ -11,20 +31,12 @@ export const createServiceService = async (serviceData: IService) => {
     price_from: serviceData.price_from,
     is_active: serviceData.is_active,
     is_hidden: serviceData.is_hidden,
+    locations,
   };
-  const isProvider = await providerModule.exists({
-    where: {
-      user_id: serviceData.user_id,
-      is_available: true,
-    },
-  });
-  if (isProvider) {
-    const newService = await serviceModule.create(service);
-    const results = await serviceModule.save(newService);
-    return results;
-  } else {
-    throw new Error("This user is not a service provider.");
-  }
+
+  const newService = serviceModule.create(service);
+  const results = await serviceModule.save(newService);
+  return results;
 };
 
 export const getAllServiceService = async () => {
@@ -32,6 +44,7 @@ export const getAllServiceService = async () => {
     relations: {
       user: true,
       review: true,
+      locations: true,
     },
   });
   return allServices;
@@ -51,6 +64,7 @@ export const getServiceByCommunityService = async (community_id: string) => {
     relations: {
       user: true,
       review: true,
+      locations: true,
     },
     where: {
       community_id,

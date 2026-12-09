@@ -1,3 +1,4 @@
+import ILocation from "./ILocation";
 import IReview from "./IReview";
 import IUser from "./IUser";
 
@@ -15,6 +16,7 @@ interface IService {
   user_id: string;
   user: IUser;
   review: IReview;
+  locations: ILocation[];
 }
 
 export default IService;

@@ -3,6 +3,7 @@ import {
   Column,
   PrimaryGeneratedColumn,
   ManyToOne,
+  ManyToMany,
   JoinColumn,
   type Relation,
   OneToMany,
@@ -10,6 +11,7 @@ import {
 import { Community } from "./Community";
 import { Job } from "./Job";
 import { User } from "./User";
+import { Service } from "./Service";
 
 @Entity({ name: "locations" })
 export class Location {
@@ -31,6 +33,9 @@ export class Location {
 
   @OneToMany(() => Job, (job) => job.location)
   jobs: Relation<Job[]>;
+
+  @ManyToMany(() => Service, (service) => service.locations)
+  services: Relation<Service[]>;
 
   @OneToMany(() => User, (user) => user.location)
   users: Relation<User[]>;

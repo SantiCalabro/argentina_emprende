@@ -12,6 +12,7 @@ import {
   deleteLocation,
   getLocationById,
   getLocations,
+  getLocationsByCommunity,
   updateLocation,
 } from "../controllers/locationController";
 import {
@@ -103,6 +104,7 @@ router.put("/community/:id", updateCommunities);
 
 router.get("/locations", getLocations);
 router.get("/location/:id", getLocationById);
+router.get("/locations/community/:community_id", getLocationsByCommunity);
 router.post("/location", createLocation);
 router.delete("/location/:id", deleteLocation);
 router.put("/location/:id", updateLocation);

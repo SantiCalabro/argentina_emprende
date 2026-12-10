@@ -17,6 +17,7 @@ import { ServicePortfolio } from "./ServicePortfolio";
 import { FavoriteService } from "./FavoriteService";
 import { Review } from "./Review";
 import { Location } from "./Location";
+import { Category } from "./Category";
 
 @Entity({ name: "services" })
 export class Service {
@@ -79,6 +80,10 @@ export class Service {
   )
   favorite_service: Relation<FavoriteService[]>;
 
-  @OneToOne(() => Review, (review) => review.service)
-  review: Relation<Review>;
+  @OneToMany(() => Review, (review) => review.service)
+  review: Relation<Review[]>;
+
+  @ManyToOne(() => Category, (category) => category.service)
+  @JoinColumn({ name: "category_id" })
+  category: Relation<Category>;
 }

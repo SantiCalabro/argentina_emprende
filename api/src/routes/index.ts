@@ -47,6 +47,7 @@ import {
   createService,
   deleteService,
   getAllServices,
+  getServiceById,
   getServicesByCommunity,
   getServicesByUser,
   updateService,
@@ -137,6 +138,7 @@ router.put("/provider/:id", updateProviderProfile);
 router.delete("/provider/:id", deleteProviderProfile);
 
 router.get("/services", getAllServices);
+router.get("/service/:id", getServiceById);
 router.get("/services/community/:community_id", getServicesByCommunity);
 router.get("/services/user/:user_id", getServicesByUser);
 router.post("/service", createService);

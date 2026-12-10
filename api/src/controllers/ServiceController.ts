@@ -4,6 +4,7 @@ import {
   deleteServiceService,
   getAllServiceService,
   getServiceByCommunityService,
+  getServiceByIdService,
   getServicesByUserService,
   updateServiceService,
 } from "../services/ServicesService";
@@ -15,6 +16,18 @@ export const getAllServices = async (req: Request, res: Response) => {
       res.status(200).json(services);
     } else {
       res.status(200).send("No services found");
+    }
+  } catch (error) {
+    res.status(400).json(error);
+  }
+};
+
+export const getServiceById = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    if (typeof id === "string") {
+      const service = await getServiceByIdService(id);
+      res.status(200).json(service);
     }
   } catch (error) {
     res.status(400).json(error);

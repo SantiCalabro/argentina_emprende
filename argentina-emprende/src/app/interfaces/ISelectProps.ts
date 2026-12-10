@@ -2,7 +2,7 @@ import ILocation from "./ILocation";
 
 interface ISelectProps {
   label: string;
-  options: ILocation[];
+  options: string[];
   defaultOption: string;
 }
 

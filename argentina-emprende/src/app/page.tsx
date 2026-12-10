@@ -23,7 +23,7 @@ export default function Home() {
   useEffect(() => {
     async function fetchServices() {
       const apiServices = await fetchApi(
-        "services/community/8d506d5b-d888-4252-b882-080892d74030",
+        "services/community/e141d33f-b2e5-496a-9de8-8fb6d3408a26",
       );
 
       setServices(apiServices);
@@ -48,9 +48,18 @@ export default function Home() {
       }
     }
   };
+
+  const handleFilter = (
+    e:
+      | React.ChangeEvent<HTMLSelectElement>
+      | React.ChangeEvent<HTMLInputElement>
+      | React.MouseEvent<HTMLButtonElement>,
+
+    type: string,
+  ) => {};
   return (
     <div className="flex flex-col pt-4 pb-24 px-4 md:p-10 gap-10 ">
-      <TopBar />
+      <TopBar handleFilter={handleFilter} />
       <div>
         <h2 className="text-display text-dark font-bold">Hola, María</h2>
         <p className="text-gray-2 text-body">Esto pasa hoy en La Costa</p>
@@ -87,7 +96,7 @@ export default function Home() {
             </div>
             <div className=" grid gap-4 grid-cols-1 md:grid-cols-3 md:overflow-visible overflow-x-scroll ">
               {services.map((el, i) => (
-                <ServiceCard key={i} service={el} />
+                <ServiceCard key={i} service={el} category="" />
               ))}
             </div>
           </div>

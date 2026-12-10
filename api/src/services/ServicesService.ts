@@ -50,10 +50,29 @@ export const getAllServiceService = async () => {
   return allServices;
 };
 
+export const getServiceByIdService = async (id: string) => {
+  const service = await serviceModule.findOne({
+    where: { id },
+    relations: {
+      user: true,
+      review: { author: true },
+      locations: true,
+      category: true,
+    },
+  });
+  return service;
+};
+
 export const getServicesByUserService = async (user_id: string) => {
   const services = await serviceModule.find({
     where: {
       user_id: user_id,
+    },
+    relations: {
+      user: true,
+      review: { author: true },
+      locations: true,
+      category: true,
     },
   });
   return services;
@@ -65,6 +84,7 @@ export const getServiceByCommunityService = async (community_id: string) => {
       user: true,
       review: true,
       locations: true,
+      category: true,
     },
     where: {
       community_id,

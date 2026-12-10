@@ -1,3 +1,5 @@
+import IAuthor from "./IAuthor";
+
 interface IReview {
   id: string;
   service_id: string;
@@ -5,8 +7,9 @@ interface IReview {
   reviewed_user_id: string;
   title: string;
   comment: string;
-  rating: number | null;
+  rating: number;
   createdAt: string;
   updatedAt: string;
+  author: IAuthor;
 }
 export default IReview;

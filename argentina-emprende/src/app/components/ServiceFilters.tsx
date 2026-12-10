@@ -1,27 +1,44 @@
 import React from "react";
-import SwitchToggle from "./Base Components/SwitchToggle";
 import Input from "./Base Components/Input";
-import ILocation from "../interfaces/ILocation";
 import ISelectProps from "../interfaces/ISelectProps";
 
 export default function ServiceFilters({
-  locations,
+  options,
   handleFilter,
 }: {
-  locations: ILocation[];
-  handleFilter: (e: React.ChangeEvent<HTMLSelectElement>, type: string) => void;
+  options: string[];
+  handleFilter: (
+    e:
+      | React.ChangeEvent<HTMLSelectElement>
+      | React.MouseEvent<HTMLButtonElement>,
+    type: string,
+  ) => void;
 }) {
   const props: ISelectProps = {
-    options: locations,
+    options: options,
     label: "Localidades",
     defaultOption: "Todas",
   };
+  const pricingProps: ISelectProps = {
+    options: ["Más bajo", "Más alto"],
+    label: "Ordenar por precio",
+    defaultOption: "Aleatorio",
+  };
+
   return (
     <div className="filters flex flex-col mt-6 gap-6 ">
-      <Input props={props} handleFilter={handleFilter} />
+      <Input props={props} handleFilter={handleFilter} type={"location"} />
+      <Input
+        props={pricingProps}
+        handleFilter={handleFilter}
+        type={"pricing"}
+      />
 
-      <SwitchToggle style="justify-between" label="Solo disponibles" />
-      <button className="font-bold text-caption text-primary text-left">
+      <button
+        value="clear"
+        onClick={(e) => handleFilter(e, "locations")}
+        className="cursor-pointer font-bold text-caption text-primary text-left"
+      >
         Limpiar filtros
       </button>
     </div>

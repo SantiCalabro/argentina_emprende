@@ -6,7 +6,11 @@ import Notifications from "./Base Components/Notifications";
 import UserAvatar from "./Base Components/UserAvatar";
 import PublishComponent from "./PublishComponent";
 
-export default function TopBar() {
+export default function TopBar({
+  handleFilter,
+}: {
+  handleFilter: (e: React.ChangeEvent<HTMLInputElement>, type: string) => void;
+}) {
   const [active, setActive] = useState(false);
   const publishRef = useRef<HTMLDivElement>(null);
 
@@ -28,7 +32,7 @@ export default function TopBar() {
   }, []);
   return (
     <div className="hidden md:flex items-center w-full justify-between  relative">
-      <Searchbar />
+      <Searchbar handleFilter={handleFilter} type="searchbar" />
       <div className="flex items-center gap-4 ">
         <PublishButton handleButton={handleButton} />
         <div

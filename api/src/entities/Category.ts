@@ -4,8 +4,12 @@ import {
   PrimaryGeneratedColumn,
   ManyToMany,
   Relation,
+  ManyToOne,
+  JoinColumn,
+  OneToMany,
 } from "typeorm";
 import { ProviderProfile } from "./ProviderProfile";
+import { Service } from "./Service";
 
 @Entity({ name: "categories" })
 export class Category {
@@ -16,6 +20,9 @@ export class Category {
   name: string;
   @Column({ type: "varchar" })
   slug: string;
+
+  @OneToMany(() => Service, (service) => service.category)
+  service: Relation<Service>;
 
   @ManyToMany(
     () => ProviderProfile,

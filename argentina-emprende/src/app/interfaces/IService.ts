@@ -1,9 +1,10 @@
+import ICategory from "./ICategory";
 import ILocation from "./ILocation";
 import IReview from "./IReview";
 import IUser from "./IUser";
 
 interface IService {
-  category: string;
+  category_id: string;
   community_id: string;
   createdAt: string;
   description: string;
@@ -15,7 +16,8 @@ interface IService {
   updatedAt: string;
   user_id: string;
   user: IUser;
-  review: IReview;
+  review: IReview[];
+  category: ICategory;
   locations: ILocation[];
 }
 

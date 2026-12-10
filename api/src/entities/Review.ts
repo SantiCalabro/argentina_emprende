@@ -54,7 +54,7 @@ export class Review {
   @JoinColumn({ name: "reviewed_user_id" })
   reviewed_user: Relation<User>;
 
-  @OneToOne(() => Service, (service) => service.review)
+  @ManyToOne(() => Service, (service) => service.review)
   @JoinColumn({ name: "service_id" })
   service: Relation<Service>;
 }

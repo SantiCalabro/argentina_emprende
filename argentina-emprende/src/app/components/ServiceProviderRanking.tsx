@@ -1,12 +1,12 @@
 import React from "react";
 import UserAvatar from "./Base Components/UserAvatar";
 import StarIcon from "./icons/StarIcon";
-import IServicepProvider from "../interfaces/IServiceProvider";
+import IServiceProvider from "../interfaces/IServiceProvider";
 
 export default function ServiceProviderRanking({
   props,
 }: {
-  props: IServicepProvider;
+  props: IServiceProvider;
 }) {
   return (
     <div className="flex items-center justify-between">
@@ -28,7 +28,7 @@ export default function ServiceProviderRanking({
         </div>
       </div>
       <div className="flex items-center gap-1 font-bold">
-        <StarIcon style="fill-hightlight " /> {props.ranking}
+        <StarIcon count={0} style="fill-hightlight " /> {props.ranking}
       </div>
     </div>
   );

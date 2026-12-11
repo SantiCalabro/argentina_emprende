@@ -14,7 +14,7 @@ export default function MenuToggle({
       className=" bg-white/20 md:bg-soft-bg w-9 h-9 md:w-7 md:h-7 rounded-full flex items-center justify-center"
     >
       {activeNav ? (
-        <CloseIcon style="fill-white" />
+        <CloseIcon handleMenu={handleNav} style="fill-white" />
       ) : (
         <MenuIcon style="fill-white" />
       )}

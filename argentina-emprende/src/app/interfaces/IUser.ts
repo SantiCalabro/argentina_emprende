@@ -1,3 +1,8 @@
+import ILocation from "./ILocation";
+import IProviderProfile from "./IProviderProfile";
+import IReview from "./IReview";
+import IService from "./IService";
+
 interface IUser {
   id: string;
   community_id: string;
@@ -13,6 +18,10 @@ interface IUser {
   is_suspended: boolean;
   createdAt: string;
   updatedAt: string;
+  services: IService[];
+  provider_profile: IProviderProfile;
+  location: ILocation;
+  reviews_received: IReview[];
 }
 
 export default IUser;

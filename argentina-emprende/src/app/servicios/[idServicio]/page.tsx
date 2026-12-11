@@ -11,6 +11,7 @@ import Review from "@/app/components/Review";
 import ServiceCard from "@/app/components/ServiceCard";
 import Link from "next/link";
 import UserAvatar from "@/app/components/Base Components/UserAvatar";
+import Image from "next/image";
 
 export default function servicePage() {
   const params = useParams();
@@ -30,7 +31,6 @@ export default function servicePage() {
       setService(loadedService);
       setRelatedServices(notCurrentService);
       setLoading(false);
-      console.log(notCurrentService);
     }
     fetchService();
 
@@ -48,6 +48,7 @@ export default function servicePage() {
 
     type: string,
   ) => {};
+
   return (
     <>
       {loading === false ? (
@@ -64,7 +65,7 @@ export default function servicePage() {
                     arrow={true}
                   />
                   <BreadCrumbItem
-                    label="[category]"
+                    label={service.category.name}
                     link="/category"
                     arrow={true}
                   />
@@ -73,7 +74,7 @@ export default function servicePage() {
 
                 <div className="flex flex-col w-full ">
                   <span className="text-overline uppercase text-primary font-bold">
-                    [Category]
+                    {service.category.name}
                   </span>
                   <h1 className="text-h1 text-dark font-bold">
                     {service.title}
@@ -101,7 +102,20 @@ export default function servicePage() {
                   </h2>
                   <p className="text-body text-gray-2">{service.description}</p>
                 </div>
-
+                <div>
+                  {service.service_portfolio.map((el, i) =>
+                    el.portfolio.portfolio_images.map((el, i) => (
+                      <Image
+                        key={i}
+                        width={500}
+                        height={500}
+                        src={el.url}
+                        alt="Imagen referencial del servicio"
+                        className="rounded-lg"
+                      />
+                    )),
+                  )}
+                </div>
                 <div className="flex flex-col gap-4">
                   <h2 className="text-h2 font-bold text-dark">
                     Reseñas de {service.user.first_name}{" "}

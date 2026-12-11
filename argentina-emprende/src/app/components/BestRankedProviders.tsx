@@ -1,9 +1,9 @@
 import React from "react";
-import IServicepProvider from "../interfaces/IServiceProvider";
+import IServiceProvider from "../interfaces/IServiceProvider";
 import ServiceProviderRanking from "./ServiceProviderRanking";
 
 export default function BestRankedProviders() {
-  const providers: IServicepProvider[] = [
+  const providers: IServiceProvider[] = [
     {
       firstName: "Santiago ",
       lastName: "Calabró",

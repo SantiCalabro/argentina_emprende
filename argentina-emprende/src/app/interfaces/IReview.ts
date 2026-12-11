@@ -1,4 +1,4 @@
-import IAuthor from "./IAuthor";
+import IUser from "./IUser";
 
 interface IReview {
   id: string;
@@ -10,6 +10,6 @@ interface IReview {
   rating: number;
   createdAt: string;
   updatedAt: string;
-  author: IAuthor;
+  author: IUser;
 }
 export default IReview;

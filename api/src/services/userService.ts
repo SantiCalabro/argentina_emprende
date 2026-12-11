@@ -27,7 +27,25 @@ export const gettUserService = async () => {
 };
 
 export const getUserByIdService = async (id: string) => {
-  const user = await userModule.findOneBy({ id });
+  const user = await userModule.findOne({
+    where: { id },
+    relations: {
+      jobs: true,
+      services: {
+        review: {
+          author: true,
+        },
+        category: true,
+        user: true,
+        locations: true,
+      },
+      favorite_jobs: true,
+      favorite_services: true,
+      reviews_received: true,
+      provider_profile: true,
+      location: true,
+    },
+  });
   return user;
 };
 export const updateUserService = async (userData: IUser, id: string) => {

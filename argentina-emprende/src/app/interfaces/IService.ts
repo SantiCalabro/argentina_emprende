@@ -1,6 +1,7 @@
 import ICategory from "./ICategory";
 import ILocation from "./ILocation";
 import IReview from "./IReview";
+import IServicePortfolio from "./IServicePortfolio";
 import IUser from "./IUser";
 
 interface IService {
@@ -19,6 +20,7 @@ interface IService {
   review: IReview[];
   category: ICategory;
   locations: ILocation[];
+  service_portfolio: IServicePortfolio[];
 }
 
 export default IService;

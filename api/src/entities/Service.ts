@@ -10,7 +10,6 @@ import {
   JoinTable,
   Relation,
   OneToMany,
-  OneToOne,
 } from "typeorm";
 import { User } from "./User";
 import { ServicePortfolio } from "./ServicePortfolio";

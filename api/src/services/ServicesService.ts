@@ -43,8 +43,13 @@ export const getAllServiceService = async () => {
   const allServices = await serviceModule.find({
     relations: {
       user: true,
-      review: true,
+      review: { author: true },
       locations: true,
+      service_portfolio: {
+        portfolio: {
+          portfolio_images: true,
+        },
+      },
     },
   });
   return allServices;
@@ -58,6 +63,11 @@ export const getServiceByIdService = async (id: string) => {
       review: { author: true },
       locations: true,
       category: true,
+      service_portfolio: {
+        portfolio: {
+          portfolio_images: true,
+        },
+      },
     },
   });
   return service;
@@ -73,6 +83,11 @@ export const getServicesByUserService = async (user_id: string) => {
       review: { author: true },
       locations: true,
       category: true,
+      service_portfolio: {
+        portfolio: {
+          portfolio_images: true,
+        },
+      },
     },
   });
   return services;
@@ -82,9 +97,14 @@ export const getServiceByCommunityService = async (community_id: string) => {
   const allServices = await serviceModule.find({
     relations: {
       user: true,
-      review: true,
+      review: { author: true },
       locations: true,
       category: true,
+      service_portfolio: {
+        portfolio: {
+          portfolio_images: true,
+        },
+      },
     },
     where: {
       community_id,

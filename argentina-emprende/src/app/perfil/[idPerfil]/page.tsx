@@ -1,5 +1,6 @@
 "use client";
 
+import JobsStats from "@/app/components/JobsStats";
 import ProfileTopHeader from "@/app/components/ProfileTopHeader";
 import Review from "@/app/components/Review";
 import ServiceCard from "@/app/components/ServiceCard";
@@ -42,8 +43,8 @@ export default function page() {
           <div className=" flex flex-col">
             <ProfileTopHeader user={user} />
           </div>
-          <div className="grid grid-cols-3 gap-6">
-            <div className="grid col-span-2  gap-6">
+          <div className="grid grid-cols-4 gap-6">
+            <div className="grid col-span-3  gap-6">
               <div className="about-me flex flex-col">
                 <h2 className="text-h2 text-dark font-bold">Sobre mí</h2>
                 <p className="text-body text-gray-2">
@@ -86,7 +87,66 @@ export default function page() {
                 </div>
               </div>
             </div>
-            <div className="grid col-span-1 border"></div>
+            <div className="grid col-span-1 ">
+              <div className="flex flex-col  gap-6 ">
+                <JobsStats rating={4.5} completedJobs={12} />
+
+                <div className="border border-gray rounded-lg p-6 gap-3 flex flex-col">
+                  <h3 className="text-h3 text-dark font-bold">Categorías</h3>
+                  <div className="flex gap-2">
+                    <span className="flex bg-gray-1 rounded-xs border-gray-2 text-tag text-gray-2 w-fit px-2">
+                      Plomería
+                    </span>
+                    <span className="flex bg-gray-1 rounded-xs border-gray-2 text-tag text-gray-2 w-fit px-2">
+                      Gasista
+                    </span>
+                  </div>
+                </div>
+                <div className="border border-gray rounded-lg p-6 gap-3 flex flex-col">
+                  <h3 className="text-h3 text-dark font-bold">
+                    Zonas donde trabaja
+                  </h3>
+                  <div className="flex gap-2">
+                    <span className="flex bg-gray-1 rounded-xs border-gray-2 text-tag text-gray-2 w-fit px-2">
+                      San Clemente
+                    </span>
+                    <span className="flex bg-gray-1 rounded-xs border-gray-2 text-tag text-gray-2 w-fit px-2">
+                      Las Toninas
+                    </span>
+                    <span className="flex bg-gray-1 rounded-xs border-gray-2 text-tag text-gray-2 w-fit px-2">
+                      San Bernardo
+                    </span>
+                  </div>
+                </div>
+                <div className="border border-gray rounded-lg p-6 gap-3 flex flex-col">
+                  <h3 className="text-h3 text-dark font-bold">
+                    Últimos trabajos completados
+                  </h3>
+                  <div className="flex flex-col gap-2">
+                    <div className="flex w-full items-end justify-between py-2 border-b border-gray">
+                      <p className="text-dark text-body">
+                        Cambiar el termotanque
+                      </p>
+                      <span className="text-gray-2 text-body-sm">oct 2026</span>
+                    </div>
+                    <div className="flex w-full items-end justify-between py-2 border-b border-gray">
+                      <p className="text-dark text-body">
+                        Pérdida bajo la mesada
+                      </p>
+                      <span className="text-gray-2 text-body-sm">
+                        sept 2026
+                      </span>
+                    </div>
+                    <div className="flex w-full items-end justify-between py-2 border-b border-gray">
+                      <p className="text-dark text-body">
+                        Instalación de calefón
+                      </p>
+                      <span className="text-gray-2 text-body-sm">ago 2026</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       )}

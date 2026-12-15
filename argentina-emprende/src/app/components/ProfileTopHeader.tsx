@@ -13,7 +13,7 @@ export default function ProfileTopHeader({ user }: { user: IUser }) {
       <div className="banner w-full h-[150px] rounded-lg bg-gradient-brand "></div>
       <div className="flex w-full px-[20px]">
         {user.avatar_url ? (
-          <div className="h-[100px] w-[100px] rounded-full border-[2px] border-white flex items-center justify-center p-4 relative top-[-50px] ">
+          <div className="h-[150px] w-[150px] rounded-full border-[2px] border-white flex items-center justify-center p-4 relative top-[-50px] ">
             <Image
               src={user.avatar_url}
               width={100}
@@ -24,13 +24,13 @@ export default function ProfileTopHeader({ user }: { user: IUser }) {
             />
           </div>
         ) : (
-          <div className="h-[100px] w-[100px] rounded-full border-[2px] border-white flex items-center justify-center bg-soft-pink p-4 relative top-[-50px] ">
+          <div className="h-[150px] w-[160px] rounded-full border-[2px] border-white flex items-center justify-center bg-soft-pink p-4 relative top-[-50px] ">
             <span className="text-dark font-bold text-h3">
               {user.first_name.slice(0, 1)} {user.last_name.slice(0, 1)}{" "}
             </span>
           </div>
         )}
-        <div className="flex flex-col ml-[10px] w-full">
+        <div className="flex flex-col ml-[20px] mt-[10px] w-full">
           <h1 className="text-h1 font-bold text-dark">
             {user.first_name} {user.last_name}
           </h1>

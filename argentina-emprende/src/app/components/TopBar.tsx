@@ -42,7 +42,7 @@ export default function TopBar({
           <PublishComponent />
         </div>
         <Notifications notifications={4} style="fill-gray-2" />
-        <UserAvatar initials="SC" />
+        {/* <UserAvatar initials="SC" /> */}
       </div>
     </div>
   );

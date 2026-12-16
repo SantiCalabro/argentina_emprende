@@ -1,10 +1,7 @@
 "use client";
 import React from "react";
 import TopBar from "../components/TopBar";
-import Image from "next/image";
 import ImageExample from "../assets/imagen-ejemplo.jpeg";
-import MarkerIcon from "../components/icons/MarkerIcon";
-import IconWithLabel from "../components/Base Components/IconWithLabel";
 import HorizontalService from "../components/HorizontalService";
 import Chip from "../components/Base Components/Chip";
 import SwitchToggle from "../components/Base Components/SwitchToggle";

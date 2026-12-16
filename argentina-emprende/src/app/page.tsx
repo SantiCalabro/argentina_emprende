@@ -5,7 +5,7 @@ import ServiceCard from "./components/ServiceCard.tsx";
 import Slider from "./components/Slider.tsx";
 import TopBar from "./components/TopBar.tsx";
 import slides from "./utils/slides.ts";
-import requests from "./utils/requests.ts";
+// import requests from "./utils/requests.ts";
 import { useEffect, useState } from "react";
 import AdsCard from "./components/AdsCard.tsx";
 import ShortcutsMenu from "./components/ShortcutsMenu.tsx";
@@ -16,21 +16,30 @@ import LocalNews from "./components/LocalNews.tsx";
 import BestRankedProviders from "./components/BestRankedProviders.tsx";
 import fetchApi from "./utils/fetchApi.ts";
 import IService from "./interfaces/IService.ts";
+import IJob from "./interfaces/IJob.ts";
 
 export default function Home() {
   const [activeItem, setActiveItem] = useState(0);
+  const [jobs, setJobs] = useState<IJob[]>([]);
   const [services, setServices] = useState<IService[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
   useEffect(() => {
     async function fetchServices() {
       const apiServices = await fetchApi(
         "services/community/e141d33f-b2e5-496a-9de8-8fb6d3408a26",
       );
-
+      const apiJobs = await fetchApi(
+        "jobs/location/8a0248b7-9b0a-4548-ae3c-c16bfd2d2e47",
+      );
       setServices(apiServices);
+      setJobs(apiJobs);
+      setLoading(false);
     }
     fetchServices();
     return () => {
       setServices([]);
+      setJobs([]);
+      setLoading(true);
     };
   }, []);
   const handleSlide = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -112,9 +121,8 @@ export default function Home() {
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2  gap-4 ">
-              {requests.map((el, i) => (
-                <RequestCard key={i} request={el} />
-              ))}
+              {jobs &&
+                jobs.map((el, i) => <RequestCard key={i} request={el} />)}
             </div>
           </div>
         </div>

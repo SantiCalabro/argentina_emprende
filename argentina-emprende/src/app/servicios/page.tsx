@@ -135,11 +135,14 @@ export default function Servicios() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="md:col-span-1 border border-gray rounded-xl p-4 ">
+            <div className="md:col-span-1 border border-gray rounded-lg p-6 ">
               <div className="head flex items-center ">
                 <h3 className="text-h3 text-dark font-bold">Filtros</h3>
               </div>
-              <ServiceFilters options={locations} handleFilter={handleFilter} />
+              <ServiceFilters
+                locations={locations}
+                handleFilter={handleFilter}
+              />
             </div>
             {serviceCards.length ? (
               <div className="md:col-span-3 ">

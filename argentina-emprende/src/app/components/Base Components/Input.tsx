@@ -2,18 +2,26 @@ import ISelectProps from "@/app/interfaces/ISelectProps";
 import React from "react";
 
 export default function Input({
-  props,
+  label,
+  options,
+  defaultOption,
   handleFilter,
   type,
+  width,
+  description,
 }: {
-  props: ISelectProps;
+  label: string;
+  options: string[];
+  defaultOption: string;
   handleFilter: (e: React.ChangeEvent<HTMLSelectElement>, type: string) => void;
   type: string;
+  width?: string;
+  description?: string;
 }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className={`flex flex-col gap-2 ${width}`}>
       <label className="text-dark font-bold text-body-sm" htmlFor="locations">
-        {props.label}
+        {label}
       </label>
       <select
         onChange={(e) => handleFilter(e, type)}
@@ -21,16 +29,15 @@ export default function Input({
         name={type}
         id={type}
       >
-        {props.defaultOption !== "" && (
-          <option value="all">{props.defaultOption}</option>
-        )}
-        {props.options &&
-          props.options.map((el, i) => (
+        {defaultOption !== "" && <option value="all">{defaultOption}</option>}
+        {options &&
+          options.map((el, i) => (
             <option value={el} key={i}>
               {el}
             </option>
           ))}
       </select>
+      {description && <p className="text-[12px] text-gray-2">{description}</p>}
     </div>
   );
 }

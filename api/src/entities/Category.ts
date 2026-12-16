@@ -10,6 +10,7 @@ import {
 } from "typeorm";
 import { ProviderProfile } from "./ProviderProfile";
 import { Service } from "./Service";
+import { Job } from "./Job";
 
 @Entity({ name: "categories" })
 export class Category {
@@ -23,6 +24,9 @@ export class Category {
 
   @OneToMany(() => Service, (service) => service.category)
   service: Relation<Service>;
+
+  @OneToMany(() => Job, (job) => job.category)
+  jobs: Relation<Job[]>;
 
   @ManyToMany(
     () => ProviderProfile,

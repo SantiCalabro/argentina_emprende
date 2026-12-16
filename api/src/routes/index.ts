@@ -29,6 +29,7 @@ import {
   getAllJobsByCommunity,
   getAllJobsByLocation,
   getAllJobsByUser,
+  getJobById,
   updateJob,
 } from "../controllers/jobsController";
 import {
@@ -117,6 +118,7 @@ router.delete("/user/:id", deleteUser);
 router.put("/user/:id", updateUser);
 
 router.post("/job", createJob);
+router.get("/job/:id", getJobById);
 router.get("/jobs", getAllJobs);
 router.get("/jobs/user/:user_id", getAllJobsByUser);
 router.get("/jobs/location/:location_id", getAllJobsByLocation);

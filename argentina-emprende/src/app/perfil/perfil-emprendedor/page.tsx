@@ -1,4 +1,5 @@
 "use client";
+import PrimaryButtons from "@/app/components/Base Components/Buttons/PrimaryButtons";
 import Input from "@/app/components/Base Components/Input";
 import SwitchToggle from "@/app/components/Base Components/SwitchToggle";
 import Textarea from "@/app/components/Base Components/Textarea";
@@ -113,14 +114,11 @@ export default function page() {
             </div>
             <SwitchToggle label="" style="" />
           </div>
-          <div className="flex gap-2 justify-end z-10">
-            <button className="cursor-pointer px-4 py-2 rounded-full font-bold border border-gray hover:bg-gray transition duration-250 text-dark">
-              Cancelar
-            </button>
-            <button className="cursor-pointer px-4 py-2 rounded-full font-bold border border-primary bg-primary hover:bg-transparent transition duration-250 text-white hover:text-primary">
-              Activar perfil
-            </button>
-          </div>
+
+          <PrimaryButtons
+            primaryLabel="Activar perfil"
+            secondaryLabel="Cancelar"
+          />
         </form>
         <div className="grid col-span-1 ">
           <div className="flex flex-col gap-6">

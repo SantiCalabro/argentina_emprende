@@ -15,6 +15,7 @@ import { User } from "./User";
 import { JobImage } from "./JobImage";
 import { Application } from "./Application";
 import { FavoriteJob } from "./FavoriteJob";
+import { Category } from "./Category";
 
 export enum JobStatus {
   OPEN = "open",
@@ -59,6 +60,10 @@ export class Job {
   @ManyToOne(() => Location, (location) => location.jobs)
   @JoinColumn({ name: "location_id" })
   location: Relation<Location>;
+
+  @ManyToOne(() => Category, (category) => category.jobs)
+  @JoinColumn({ name: "category_id" })
+  category: Relation<Category>;
 
   @CreateDateColumn({ type: "timestamptz" })
   createdAt!: Date;

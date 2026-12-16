@@ -11,9 +11,7 @@ export default function ServiceProviderRanking({
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-4 w-full">
-        <UserAvatar
-          initials={`${props.firstName.slice(0, 1)}${props.lastName.slice(0, 1)}`}
-        />
+        <UserAvatar firstName={props.firstName} lastName={props.lastName} />
         <div className="flex flex-col  w-full">
           <h4 className="text-h4 text-dark font-bold">{`${props.firstName} ${props.lastName}`}</h4>
 

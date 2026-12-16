@@ -27,10 +27,10 @@ export default function MenuList({ section }: { section: string }) {
       icon: <ServicesIcon style="fill-white w-5 h-5" />,
     },
     {
-      label: "Pedidos",
+      label: "Trabajos",
       section: "Explorar",
       isActive: true,
-      link: "/pedidos",
+      link: "/trabajos",
       icon: <RequestsIcon style="fill-white w-5 h-5" />,
     },
     {

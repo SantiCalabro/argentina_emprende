@@ -1,12 +1,13 @@
 import React from "react";
 import Input from "./Base Components/Input";
-import ISelectProps from "../interfaces/ISelectProps";
 
 export default function ServiceFilters({
-  options,
+  locations,
+  categories,
   handleFilter,
 }: {
-  options: string[];
+  locations?: string[];
+  categories?: string[];
   handleFilter: (
     e:
       | React.ChangeEvent<HTMLSelectElement>
@@ -14,22 +15,30 @@ export default function ServiceFilters({
     type: string,
   ) => void;
 }) {
-  const props: ISelectProps = {
-    options: options,
-    label: "Localidades",
-    defaultOption: "Todas",
-  };
-  const pricingProps: ISelectProps = {
-    options: ["Más bajo", "Más alto"],
-    label: "Ordenar por precio",
-    defaultOption: "Aleatorio",
-  };
-
   return (
     <div className="filters flex flex-col mt-6 gap-6 ">
-      <Input props={props} handleFilter={handleFilter} type={"location"} />
+      {locations && (
+        <Input
+          options={locations}
+          label="Localidades"
+          defaultOption="Todas"
+          handleFilter={handleFilter}
+          type={"location"}
+        />
+      )}
+      {categories && (
+        <Input
+          options={categories}
+          label="Categorías"
+          defaultOption="Todas"
+          handleFilter={handleFilter}
+          type={"location"}
+        />
+      )}
       <Input
-        props={pricingProps}
+        options={["Más bajo", "Más alto"]}
+        label="Ordenar por precio"
+        defaultOption="Aleatorio"
         handleFilter={handleFilter}
         type={"pricing"}
       />

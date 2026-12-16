@@ -37,7 +37,7 @@ export default function page() {
   const handleFiler = () => {};
   return (
     <>
-      {!loading && user?.provider_profile.is_available && (
+      {!loading && user && (
         <div className="flex flex-col p-6 gap-10">
           <TopBar handleFilter={handleFiler} />
           <div className=" flex flex-col">

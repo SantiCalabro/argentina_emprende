@@ -44,7 +44,8 @@ export default function ServiceCard({
           <Link href={`/perfil/${service.user_id}`}>
             <div className="flex items-center  gap-2">
               <UserAvatar
-                initials={`${service.user.first_name.slice(0, 1)}${service.user.last_name.slice(0, 1)}`}
+                firstName={service.user.first_name}
+                lastName={service.user.first_name}
               />
               <span className="text-body-sm">
                 {service.user.first_name} {service.user.last_name}

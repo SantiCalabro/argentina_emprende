@@ -16,7 +16,7 @@ export default function MainTitleSection({
           {overline}
         </span>
       )}
-      <h1 className="font-bold text-h1 text-dark">{title}</h1>
+      <h1 className="font-bold text-display text-dark">{title}</h1>
       {description && <p className="text-gray-2 text-body">{description}</p>}
     </div>
   );

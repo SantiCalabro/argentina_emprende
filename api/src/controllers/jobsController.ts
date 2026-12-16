@@ -6,6 +6,7 @@ import {
   getAllJobsByLocationService,
   getAllJobsByUserService,
   getAllJobsService,
+  getJobByIdService,
   updateJobService,
 } from "../services/jobsService";
 
@@ -27,6 +28,17 @@ export const getAllJobs = async (req: Request, res: Response) => {
   }
 };
 
+export const getJobById = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  try {
+    if (typeof id === "string") {
+      const job = await getJobByIdService(id);
+      res.status(200).json(job);
+    }
+  } catch (error) {
+    res.status(400).json(error);
+  }
+};
 export const getAllJobsByUser = async (req: Request, res: Response) => {
   const { user_id } = req.params;
   try {

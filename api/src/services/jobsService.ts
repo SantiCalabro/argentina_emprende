@@ -23,6 +23,17 @@ export const getAllJobsService = async () => {
   const allJobs = await jobModule.find();
   return allJobs;
 };
+export const getJobByIdService = async (id: string) => {
+  const job = await jobModule.findOne({
+    where: { id },
+    relations: {
+      user: true,
+      category: true,
+      location: true,
+    },
+  });
+  return job;
+};
 
 export const getAllJobsByUserService = async (user_id: string) => {
   const jobs = await jobModule.find({
@@ -42,6 +53,11 @@ export const getAllJobsByLocationService = async (location_id: string) => {
     where: {
       location_id: location_id,
     },
+    relations: {
+      location: true,
+      category: true,
+      user: true,
+    },
   });
   if (jobs.length) {
     return jobs;
@@ -54,6 +70,11 @@ export const getAllJobsByCommunityService = async (community_id: string) => {
   const jobs = await jobModule.find({
     where: {
       community_id: community_id,
+    },
+    relations: {
+      location: true,
+      category: true,
+      user: true,
     },
   });
   if (jobs.length) {

@@ -158,7 +158,8 @@ export default function servicePage() {
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center gap-2">
                       <UserAvatar
-                        initials={`${service.user.first_name.slice(0, 1)} ${service.user.last_name.slice(0, 1)}`}
+                        firstName={service.user.first_name}
+                        lastName={service.user.first_name}
                       />
                       <div className="flex flex-col ">
                         <span className="text-title font-bold text-dark">
